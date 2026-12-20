@@ -1,6 +1,6 @@
 # TradeDesk — Business Management and POS
 
-![TradeDesk logo](docs/tradedesk-logo.png)
+![TradeDesk logo](docs/tradedesk-logo.svg)
 
 > Note on the name: this project was built under the working name "Vyapar". That name belongs to another app, so the product is being renamed to **TradeDesk**. The repository address stays the same for now.
 
@@ -168,34 +168,34 @@ Route prefixes follow the files in `backend/src/routes`. Check that folder for t
 Taken from the app running locally with demo data.
 
 ### Landing and sign in
-![TradeDesk landing and sign in](docs/screenshots/01-login.png)
+![TradeDesk landing and sign in](docs/screenshots/01-login.svg)
 
 ### Dashboard
-![TradeDesk dashboard](docs/screenshots/02-dashboard.png)
+![TradeDesk dashboard](docs/screenshots/02-dashboard.svg)
 
 ### Items and inventory
-![TradeDesk items](docs/screenshots/03-items.png)
+![TradeDesk items](docs/screenshots/03-items.svg)
 
 ### Parties
-![TradeDesk parties](docs/screenshots/04-parties.png)
+![TradeDesk parties](docs/screenshots/04-parties.svg)
 
 ### Sales
-![TradeDesk sales](docs/screenshots/05-sales.png)
+![TradeDesk sales](docs/screenshots/05-sales.svg)
 
 ### Invoices
-![TradeDesk invoices](docs/screenshots/06-invoices.png)
+![TradeDesk invoices](docs/screenshots/06-invoices.svg)
 
 ### Expenses
-![TradeDesk expenses](docs/screenshots/07-expenses.png)
+![TradeDesk expenses](docs/screenshots/07-expenses.svg)
 
 ### Cash and bank
-![TradeDesk cash and bank](docs/screenshots/08-cash-bank.png)
+![TradeDesk cash and bank](docs/screenshots/08-cash-bank.svg)
 
 ### Reports
-![TradeDesk reports](docs/screenshots/09-reports.png)
+![TradeDesk reports](docs/screenshots/09-reports.svg)
 
 ### Inventory
-![TradeDesk inventory](docs/screenshots/10-inventory.png)
+![TradeDesk inventory](docs/screenshots/10-inventory.svg)
 
 ## Local test run
 

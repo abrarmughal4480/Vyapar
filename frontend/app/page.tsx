@@ -245,7 +245,7 @@ function Navigation({ onGetStarted, onSignIn }: { onGetStarted: () => void; onSi
       <div className="flex items-center justify-between h-16 sm:h-20 w-full px-4 sm:px-8 lg:px-16 relative z-10">
         {/* Logo - always left */}
         <div className="flex items-center flex-shrink-0 hover:scale-105 transition-transform duration-200 drop-shadow-lg">
-          <img src="/tradedesk-icon.png" alt="Logo" className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-contain bg-white shadow-indigo-100 shadow-lg" />
+          <img src="/tradedesk-icon.svg" alt="Logo" className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl object-contain bg-white shadow-indigo-100 shadow-lg" />
           <h1 className="text-lg sm:text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-2 sm:ml-3">TradeDesk</h1>
         </div>
 
@@ -798,7 +798,7 @@ export default function Home() {
             <div className="w-24 h-24 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto shadow-2xl"></div>
             <div className="absolute inset-0 w-24 h-24 border-4 border-transparent border-b-purple-400 rounded-full animate-spin mx-auto" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <img src="/tradedesk-icon.png" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
+              <img src="/tradedesk-icon.svg" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
             </div>
           </div>
           <div className="text-center space-y-2">
@@ -826,7 +826,7 @@ export default function Home() {
             <div className="w-24 h-24 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto shadow-2xl"></div>
             <div className="absolute inset-0 w-24 h-24 border-4 border-transparent border-b-purple-400 rounded-full animate-spin mx-auto" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <img src="/tradedesk-icon.png" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
+              <img src="/tradedesk-icon.svg" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
             </div>
           </div>
           <div className="text-center space-y-2">
@@ -1683,7 +1683,7 @@ export default function Home() {
             <div className="col-span-1 sm:col-span-2">
               <div className="flex items-center mb-3">
                 <div className="w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
-                  <img src="/tradedesk-icon.png" alt="Logo" className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain bg-white" />
+                  <img src="/tradedesk-icon.svg" alt="Logo" className="w-6 h-6 sm:w-8 sm:h-8 rounded-lg object-contain bg-white" />
                 </div>
                 <span className="text-lg sm:text-xl font-bold text-white ml-2">TradeDesk</span>
               </div>

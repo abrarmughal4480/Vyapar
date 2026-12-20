@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { Plus, Search, Filter, Download, X, ChevronDown, Calendar, Share2, Save, Info, Camera, Image } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { getToken, getUserIdFromToken } from '../../../lib/auth';
@@ -845,7 +846,7 @@ export default function PurchaseBillsPage() {
         {/* Stats Grid (like sales) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
           <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-4 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-2 text-lg">🛒</div>
+            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-2 text-lg"><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-lg font-bold text-blue-700">PKR {purchases.reduce((sum: number, p: PurchaseData) => sum + (p.grandTotal || 0), 0).toLocaleString()}</div>
             <div className="text-xs text-gray-500">Total Purchases</div>
           </div>
@@ -855,7 +856,7 @@ export default function PurchaseBillsPage() {
             <div className="text-xs text-gray-500">Total Paid</div>
           </div>
           <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-4 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-2 text-lg">🧾</div>
+            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-2 text-lg"><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-lg font-bold text-orange-700">PKR {purchases.reduce((sum: number, p: PurchaseData) => sum + (p.balance || 0), 0).toLocaleString()}</div>
             <div className="text-xs text-gray-500">Balance Due</div>
           </div>
@@ -866,7 +867,7 @@ export default function PurchaseBillsPage() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
             {/* Modern Search Bar */}
             <div className="relative w-full md:w-72">
-              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm">🔍</span>
+              <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
               <input
                 type="text"
                 placeholder="Search bills..."
@@ -962,7 +963,7 @@ export default function PurchaseBillsPage() {
                 className="p-1.5 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                 title="Print"
               >
-                🖨️
+                <AppIcon name="🖨️" className="w-5 h-5 inline-block align-[-4px]" />
               </button>
             </div>
           </div>

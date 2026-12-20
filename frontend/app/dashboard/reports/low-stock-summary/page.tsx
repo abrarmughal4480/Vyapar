@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { Printer } from 'lucide-react';
 import { getToken, getUserIdFromToken } from '../../../lib/auth';
 import { fetchItemsByUserId } from '../../../../http/items';
@@ -230,7 +231,7 @@ export default function LowStockSummaryPage() {
             <h1 className="text-lg md:text-xl font-bold text-gray-900">Low Stock Summary</h1>
             <p className="text-xs text-gray-500 mt-1">Items below minimum stock level</p>
             <p className="text-xs text-blue-600 mt-1">
-              📊 View items that need restocking
+              <AppIcon name="📊" className="w-5 h-5 inline-block align-[-4px]" /> View items that need restocking
             </p>
           </div>
           <div className="flex gap-2">
@@ -249,7 +250,7 @@ export default function LowStockSummaryPage() {
       <div className="bg-white/80 backdrop-blur-xl rounded-xl shadow p-3 mb-4 border border-gray-100 z-[1]">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
           <div className="relative w-full md:w-72">
-            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm">🔍</span>
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <input
               type="text"
               placeholder="Search by item name..."

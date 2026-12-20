@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState } from 'react'
+import AppIcon from './AppIcon';
 
 interface BankAccount {
   _id: string
@@ -103,7 +104,7 @@ const BankAccountModal: React.FC<BankAccountModalProps> = ({
               onClick={handleClose}
               className="text-gray-400 hover:text-gray-600 text-xl"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
 

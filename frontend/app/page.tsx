@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import AppIcon from './components/AppIcon';
 import { useRouter } from 'next/navigation';
 import { ChevronRight, Shield, Zap, Users, TrendingUp, CheckCircle, Eye, EyeOff, ArrowRight, Star, Award, Globe, Lock, Smartphone, BarChart3, DollarSign, Clock, Menu, X } from 'lucide-react';
 import { register as registerApi, login as loginApi, forgotPassword as forgotPasswordApi, sendOTP, verifyOTPAndRegister } from '@/http/auth';
@@ -1532,7 +1533,7 @@ export default function Home() {
                 style={{ animationDelay: `${index * 120}ms`, animationFillMode: 'both' }}
               >
                 <FeatureCard
-                  icon={feature.icon}
+                  icon=<AppIcon name={feature.icon} />
                   title={feature.title}
                   description={feature.description}
                 />

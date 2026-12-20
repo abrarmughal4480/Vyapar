@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import AppIcon from '../../../components/AppIcon';
 import { getProfitAndLoss, ProfitAndLossParticular } from "@/http/profit-and-loss";
 
 const defaultParticulars: ProfitAndLossParticular[] = [
@@ -97,7 +98,7 @@ const ProfitAndLossPage = () => {
 
       <div className="bg-white/80 backdrop-blur-xl rounded-xl shadow p-3 mb-4 border border-gray-100 z-[1] flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div className="relative w-full md:w-72">
-          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm">🔍</span>
+          <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
           <input
             type="text"
             placeholder="Search particulars..."

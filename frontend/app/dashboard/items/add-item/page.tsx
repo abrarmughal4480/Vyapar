@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef, Suspense } from 'react'
+import AppIcon from '../../../components/AppIcon';
 import { useRouter, useSearchParams } from 'next/navigation'
 import { addItem, updateItem } from '../../../../http/items'
 import Toast from '../../../components/Toast'
@@ -489,7 +490,7 @@ function AddItemPageInner() {
             className="text-gray-400 hover:text-gray-600 text-2xl"
             aria-label="Cancel"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
         <form onSubmit={handleSubmit} className="divide-y divide-gray-200 w-full">
@@ -836,7 +837,7 @@ function AddItemPageInner() {
                         : 'border-transparent text-gray-500 hover:text-gray-700'
                     }`}
                   >
-                    <span className="text-lg">{tab.icon}</span>
+                    <span className="text-lg"><AppIcon name={tab.icon} /></span>
                     <span>{tab.name}</span>
                   </button>
                 ))}
@@ -948,7 +949,7 @@ function AddItemPageInner() {
                 {(newItem.salePrice > 0 && newItem.purchasePrice > 0) && (
                   <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg p-4 border border-green-200">
                     <h4 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
-                      <span className="mr-2">💹</span>
+                      <span className="mr-2"><AppIcon name="💹" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       Profit Analysis
                     </h4>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
@@ -1093,19 +1094,19 @@ function AddItemPageInner() {
                       : 'bg-green-50 border-green-200'
                   }`}>
                     <h4 className="text-sm font-semibold text-gray-800 mb-2 flex items-center">
-                      <span className="mr-2">📈</span>
+                      <span className="mr-2"><AppIcon name="📈" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       Stock Status
                     </h4>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center space-x-2">
                         {((newItem.openingQuantity ?? 0) <= (newItem.minStock ?? 0)) ? (
                           <>
-                            <span className="text-orange-600 font-medium text-lg">⚠️</span>
+                            <span className="text-orange-600 font-medium text-lg"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                             <span className="text-orange-800 font-medium">Low Stock Alert</span>
                           </>
                         ) : (
                           <>
-                            <span className="text-green-600 font-medium text-lg">✅</span>
+                            <span className="text-green-600 font-medium text-lg"><AppIcon name="✅" className="w-5 h-5 inline-block align-[-4px]" /></span>
                             <span className="text-green-800 font-medium">Stock Level Good</span>
                           </>
                         )}
@@ -1183,7 +1184,7 @@ function AddItemPageInner() {
           <div className="bg-white/90 rounded-2xl shadow-2xl w-full max-w-md animate-scalein">
             <div className="p-6 border-b border-gray-200 flex justify-between items-center">
               <h3 className="text-xl font-semibold text-gray-900">Select Unit</h3>
-              <button onClick={() => setShowUnitModal(false)} className="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+              <button onClick={() => setShowUnitModal(false)} className="text-gray-400 hover:text-gray-600 text-2xl"><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
             </div>
             <div className="p-6 space-y-6">
               <div className="grid grid-cols-2 gap-4">

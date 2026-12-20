@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import AppIcon from '../../../components/AppIcon';
 import { getBillWiseProfit } from "@/http/sales";
 import { jwtDecode } from "jwt-decode";
 
@@ -260,7 +261,7 @@ const BillWiseProfitPage = () => {
                 onClick={() => setShowDetails(false)}
                 className="text-gray-500 hover:text-gray-700"
               >
-                ✕
+                <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
               </button>
             </div>
             

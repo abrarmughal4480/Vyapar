@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import JsBarcode from 'jsbarcode'
 
@@ -559,13 +560,13 @@ export default function BarcodeGeneratorPage() {
       {error && (
         <div className="fixed top-4 right-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded z-50">
           <div className="flex items-center">
-            <span className="mr-2">❌</span>
+            <span className="mr-2"><AppIcon name="❌" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <span>{error}</span>
             <button
               onClick={() => setError('')}
               className="ml-4 text-red-700 hover:text-red-900"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         </div>

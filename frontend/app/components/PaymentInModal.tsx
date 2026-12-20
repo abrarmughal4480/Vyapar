@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from 'react';
+import AppIcon from './AppIcon';
 import ReactDOM from 'react-dom';
 import { receivePayment, receivePartyPayment, editPayment } from '@/http/sales';
 import Toast from './Toast';
@@ -415,7 +416,7 @@ const PaymentInModal: React.FC<PaymentInModalProps> = ({ isOpen, onClose, partyN
               {isEditMode ? 'Edit existing payment details' : (saleId ? 'Payment for specific sale' : 'Payment will be applied to party balance')}
             </p>
           </div>
-          <button onClick={onClose} style={{ fontSize: 28, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}>✕</button>
+          <button onClick={onClose} style={{ fontSize: 28, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
         </div>
         <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap', padding: '32px 40px 0 40px', overflowY: 'auto', flex: 1 }}>
           {/* Left Side */}
@@ -542,7 +543,7 @@ const PaymentInModal: React.FC<PaymentInModalProps> = ({ isOpen, onClose, partyN
                   cursor: 'pointer',
                   transition: 'background 0.2s',
                 }}>
-                  <span style={{ fontSize: 18, marginRight: 8 }}>📷</span> Choose Image
+                  <span style={{ fontSize: 18, marginRight: 8 }}><AppIcon name="📷" className="w-5 h-5 inline-block align-[-4px]" /></span> Choose Image
                   <input
                     type="file"
                     accept="image/*"
@@ -554,7 +555,7 @@ const PaymentInModal: React.FC<PaymentInModalProps> = ({ isOpen, onClose, partyN
                   <span style={{ color: '#334155', fontSize: 14, fontWeight: 500, maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{imageName}</span>
                 )}
                 {image && (
-                  <button onClick={handleRemoveImage} style={{ marginLeft: 4, background: 'none', border: 'none', color: '#e11d48', fontSize: 20, cursor: 'pointer', lineHeight: 1 }} title="Remove image">✕</button>
+                  <button onClick={handleRemoveImage} style={{ marginLeft: 4, background: 'none', border: 'none', color: '#e11d48', fontSize: 20, cursor: 'pointer', lineHeight: 1 }} title="Remove image"><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
                 )}
               </div>
               {imagePreview && (

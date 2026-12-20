@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import AppIcon from '../../components/AppIcon';
 import { Edit, Trash2, Plus, Mail, User, Crown, AlertTriangle, LogOut } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { getUserInvites, deleteUserInvite } from '@/http/api';
@@ -277,7 +278,7 @@ export default function SettingsPage() {
       {/* Search Bar */}
       <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow p-4 md:p-6 mb-6 border border-gray-100 z-[1] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div className="relative w-full md:w-80">
-          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
           <input
             type="text"
             placeholder="Search users..."
@@ -381,7 +382,7 @@ export default function SettingsPage() {
             <p className="text-sm text-gray-600">
               <strong>Current User:</strong> {currentEmail}<br/>
               <strong>Role:</strong> {currentRole}<br/>
-              <strong>Permission:</strong> View Invited Users - ❌ DENIED
+              <strong>Permission:</strong> View Invited Users - <AppIcon name="❌" className="w-5 h-5 inline-block align-[-4px]" /> DENIED
             </p>
           </div>
         </div>

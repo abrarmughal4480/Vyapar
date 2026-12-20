@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, useRef } from 'react'
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import { Search, BarChart3, Printer, ChevronDown, Eye, Edit, Trash2 } from 'lucide-react'
 import { getCreditNotesByUser } from '../../../http/credit-notes';
@@ -269,21 +270,21 @@ export default function CreditNotePage() {
         {/* Stats Grid (full width, responsive) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6">
           <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl">📝</div>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl"><AppIcon name="📝" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-2xl font-bold text-blue-700">
               {creditNotes.length}
             </div>
             <div className="text-sm text-gray-500">Total Credit Notes</div>
           </div>
           <div className="bg-gradient-to-br from-green-100 to-green-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-500 text-white mb-3 text-xl">💰</div>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-500 text-white mb-3 text-xl"><AppIcon name="💰" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-2xl font-bold text-green-700">
               PKR {Number(totalAmount || 0).toLocaleString()}
             </div>
             <div className="text-sm text-gray-500">Total Amount</div>
           </div>
           <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl">✅</div>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl"><AppIcon name="✅" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-2xl font-bold text-orange-700">
               {appliedCount}
             </div>
@@ -296,7 +297,7 @@ export default function CreditNotePage() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
             {/* Modern Search Bar */}
             <div className="relative w-full md:w-80">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
               <input
                 type="text"
                 placeholder="Search credit notes..."
@@ -392,7 +393,7 @@ export default function CreditNotePage() {
       {errorMessage && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
           <div className="flex items-center space-x-3">
-            <span className="text-red-600 text-xl">⚠️</span>
+            <span className="text-red-600 text-xl"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <div>
               <p className="text-red-800 font-medium">{errorMessage}</p>
               <button 
@@ -541,7 +542,7 @@ export default function CreditNotePage() {
                   onClick={() => setShowPreview(false)}
                   className="text-white hover:text-gray-200 text-2xl transition-colors"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>
@@ -662,11 +663,11 @@ export default function CreditNotePage() {
 
               <div className="flex justify-end space-x-4 mt-8">
                 <button className="px-6 py-3 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition-colors font-medium flex items-center space-x-2">
-                  <span>📄</span>
+                  <span><AppIcon name="📄" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   <span>Download PDF</span>
                 </button>
                 <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center space-x-2">
-                  <span>🖨️</span>
+                  <span><AppIcon name="🖨️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   <span>Print</span>
                 </button>
               </div>
@@ -681,13 +682,13 @@ export default function CreditNotePage() {
           toast.type === 'error' ? 'bg-red-500 text-white' : 'bg-green-500 text-white'
         }`}>
           <div className="flex items-center space-x-2">
-            <span>{toast.type === 'error' ? '❌' : '✅'}</span>
+            <span>{toast.type === 'error' ? '' : ''}</span>
             <span>{toast.message}</span>
             <button 
               onClick={() => setToast(null)}
               className="ml-2 text-white hover:text-gray-200"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         </div>

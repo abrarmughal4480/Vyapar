@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import AppIcon from '../AppIcon';
 
 const quickActions = [
   {
@@ -52,7 +53,7 @@ export default function QuickActions() {
           >
             <div className="flex items-start space-x-3">
               <div className={`w-10 h-10 ${action.color} rounded-lg flex items-center justify-center text-white text-lg`}>
-                {action.icon}
+                <AppIcon name={action.icon} />
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-medium text-gray-900 group-hover:text-blue-600 transition-colors">

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import AppIcon from './AppIcon';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import BottomNavigation from './BottomNavigation';
@@ -47,7 +48,7 @@ export default function Layout({ children }: LayoutProps) {
                       : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                   }`}
                 >
-                  <span className="mr-3 text-lg">{item.icon}</span>
+                  <span className="mr-3 text-lg"><AppIcon name={item.icon} /></span>
                   {item.name}
                 </Link>
               );

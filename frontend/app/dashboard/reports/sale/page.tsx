@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { Search, BarChart3, Printer, ChevronDown, Eye, Edit, Trash2 } from 'lucide-react';
 import { getSalesByUser, getSalesStatsByUser, getSaleById, deleteSale, createSale, updateSale } from '@/http/sales';
 import { jwtDecode } from 'jwt-decode';
@@ -908,7 +909,7 @@ Your Business Name`;
         {/* Stats Grid (full width, responsive) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
           <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-3 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-6 h-6 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-1.5 text-sm">💰</div>
+            <div className="w-6 h-6 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-1.5 text-sm"><AppIcon name="💰" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-sm font-bold text-blue-700">
               PKR {Number(filteredStats.totalGrandTotal || 0).toLocaleString()}
             </div>
@@ -922,7 +923,7 @@ Your Business Name`;
             <div className="text-xs text-gray-500">Total Received</div>
           </div>
           <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-3 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-6 h-6 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-1.5 text-sm">🧾</div>
+            <div className="w-6 h-6 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-1.5 text-sm"><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-sm font-bold text-orange-700">
               PKR {Number(filteredStats.totalBalance || 0).toLocaleString()}
             </div>
@@ -936,7 +937,7 @@ Your Business Name`;
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
               {/* Modern Search Bar */}
               <div className="relative w-full md:w-72">
-                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm">🔍</span>
+                <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <input
                   type="text"
                   placeholder="Search invoices..."

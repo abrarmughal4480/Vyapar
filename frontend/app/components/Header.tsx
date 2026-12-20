@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import AppIcon from './AppIcon';
 import { useEffect, useState, useContext } from 'react';
 import { performLogout } from '../../lib/logout';
 import { SidebarContext } from '../contexts/SidebarContext';
@@ -41,12 +42,12 @@ export default function Header() {
         </div>
 
         <div className="flex items-center space-x-3">
-          <button className="p-2 hover:bg-gray-100 rounded-lg">🔔</button>
+          <button className="p-2 hover:bg-gray-100 rounded-lg"><AppIcon name="🔔" className="w-5 h-5 inline-block align-[-4px]" /></button>
           <button
             onClick={handleLogout}
             className="p-2 hover:bg-gray-100 rounded-lg"
           >
-            🚪
+            <AppIcon name="🚪" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useContext } from 'react'
+import AppIcon from './AppIcon';
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -107,7 +108,7 @@ const ReportsSidebar: React.FC<ReportsSidebarProps> = ({ activeTab, onTabChange 
                 : 'bg-white text-gray-700 hover:bg-blue-100'}
             `}
           >
-            <span className="text-xl">{tab.icon}</span>
+            <span className="text-xl"><AppIcon name={tab.icon} /></span>
             <span>{tab.name}</span>
           </button>
         ))}
@@ -169,7 +170,7 @@ export default function Sidebar() {
           
           // Check if user is admin - bypass license activation
           if (isAdminUser()) {
-            console.log('🔑 Admin user detected - bypassing license activation')
+            console.log('Admin user detected - bypassing license activation')
             setHasLicenseKey(true) // Set as true for admin users
             setLicenseDetails(null)
             setIsCheckingLicense(false)
@@ -606,8 +607,7 @@ export default function Sidebar() {
               <img src="/tradedesk-icon.svg" alt="Logo" className="w-12 h-12 object-contain rounded-2xl bg-white shadow-lg" />
             </div>
             <div>
-              <h1 className="font-semibold text-gray-900 text-lg">{businessName}</h1>
-              <p className="text-xs text-gray-500">Business Account</p>
+              <h1 className="font-semibold text-gray-900 text-lg">TradeDesk</h1>
             </div>
           </div>
         )}
@@ -618,7 +618,7 @@ export default function Sidebar() {
             className="lg:hidden p-1 hover:bg-gray-100 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
             aria-label="Close mobile sidebar"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
           
           {/* Desktop Collapse Button */}
@@ -653,7 +653,7 @@ export default function Sidebar() {
               <span
                 className={`min-w-[2.5rem] h-8 flex items-center justify-center text-lg transition-colors duration-200 ${isActiveItem(item) ? 'text-blue-600' : ''}`}
               >
-                {item.icon}
+                <AppIcon name={item.icon} />
                 {/* Tooltip for collapsed state */}
                 {isCollapsed && (
                   <span className="absolute left-full ml-2 top-1/2 -translate-y-1/2 bg-gray-900 text-white text-xs rounded px-2 py-1 opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap z-50 shadow-lg transition-opacity duration-200">
@@ -665,7 +665,7 @@ export default function Sidebar() {
                 <>
                   <div className="flex-1 min-w-0 flex flex-col justify-center">
                     <div className="font-medium text-sm">{item.label}</div>
-                    <div className="text-xs text-gray-500 truncate">{item.description}</div>
+                    
                   </div>
                   {item.hasDropdown && (
                     <span className={`text-sm transition-transform duration-200 inline-block ${openDropdowns[item.id] ? 'rotate-90' : ''}`}>
@@ -753,7 +753,7 @@ export default function Sidebar() {
               className="w-full flex items-center space-x-3 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
               aria-label="Logout"
             >
-              <span>🚪</span>
+              <span><AppIcon name="🚪" className="w-5 h-5 inline-block align-[-4px]" /></span>
               <span className="text-sm">Logout</span>
             </button>
           </div>
@@ -768,7 +768,7 @@ export default function Sidebar() {
                 }}
                 className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-lg p-2 mb-2 text-white text-center cursor-pointer hover:shadow-lg transition-all duration-200"
               >
-                <div className="text-lg mb-1">💎</div>
+                <div className="text-lg mb-1"><AppIcon name="💎" className="w-5 h-5 inline-block align-[-4px]" /></div>
                 <div className="text-xs text-purple-100 mb-2">
                   {daysSinceCreation}/3
                 </div>
@@ -792,7 +792,7 @@ export default function Sidebar() {
               className="w-full flex justify-center py-2 text-red-600 hover:bg-red-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
               aria-label="Logout"
             >
-              🚪
+              <AppIcon name="🚪" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         )}

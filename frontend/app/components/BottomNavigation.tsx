@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname, useRouter } from 'next/navigation';
+import AppIcon from './AppIcon';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: '🏠', path: '/dashboard' },
@@ -27,7 +28,7 @@ export default function BottomNavigation() {
                 : 'text-gray-600 hover:text-gray-900'
             }`}
           >
-            <span className="text-lg mb-1">{item.icon}</span>
+            <span className="text-lg mb-1"><AppIcon name={item.icon} /></span>
             <span className="text-xs font-medium">{item.label}</span>
           </button>
         ))}

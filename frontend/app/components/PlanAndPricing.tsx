@@ -1,6 +1,7 @@
 'use client';
 
 import { CheckCircle, X, DollarSign, Shield, ArrowRight, Loader2, Trash2 } from 'lucide-react';
+import AppIcon from './AppIcon';
 import { useState, useRef, useEffect } from 'react';
 import { activateLicenseKey, checkLicenseStatus, clearUserLicense } from '@/http/license-keys';
 import { isAdminUser } from '@/lib/roleAccessControl';
@@ -214,7 +215,7 @@ export default function PlanAndPricing({ onGetStarted }: PlanAndPricingProps) {
       
       // Check if user is admin - bypass license activation
       if (isAdminUser()) {
-        console.log('🔑 Admin user detected - bypassing license activation');
+        console.log('Admin user detected - bypassing license activation');
         setUserLicenseStatus({
           hasValidLicense: true,
           message: 'Admin user - license activation not required',
@@ -287,7 +288,7 @@ export default function PlanAndPricing({ onGetStarted }: PlanAndPricingProps) {
               ← Back to Plans
             </button>
             <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-              <span className="text-2xl text-white font-bold">🔑</span>
+              <span className="text-2xl text-white font-bold"><AppIcon name="🔑" className="w-5 h-5 inline-block align-[-4px]" /></span>
             </div>
             <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-3">
               License Key
@@ -456,7 +457,7 @@ export default function PlanAndPricing({ onGetStarted }: PlanAndPricingProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div className="bg-white/80 rounded-2xl p-6 text-center">
                   <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">🔑</span>
+                    <span className="text-2xl"><AppIcon name="🔑" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   </div>
                   <h3 className="font-bold text-green-800 mb-2">License Key</h3>
                   <p className="text-lg font-mono text-green-700 bg-white px-3 py-2 rounded-lg border">
@@ -466,7 +467,7 @@ export default function PlanAndPricing({ onGetStarted }: PlanAndPricingProps) {
                 
                 <div className="bg-white/80 rounded-2xl p-6 text-center">
                   <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">📅</span>
+                    <span className="text-2xl"><AppIcon name="📅" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   </div>
                   <h3 className="font-bold text-blue-800 mb-2">Expires On</h3>
                   <p className="text-lg text-blue-700">
@@ -479,7 +480,7 @@ export default function PlanAndPricing({ onGetStarted }: PlanAndPricingProps) {
                 
                 <div className="bg-white/80 rounded-2xl p-6 text-center">
                   <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">⚡</span>
+                    <span className="text-2xl"><AppIcon name="⚡" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   </div>
                   <h3 className="font-bold text-purple-800 mb-2">Status</h3>
                   <div className="flex items-center justify-center">

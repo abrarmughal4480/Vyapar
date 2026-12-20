@@ -46,7 +46,7 @@ export default function DashboardStats() {
           <div className="relative">
             <div className="flex items-center justify-between mb-4">
               <div className={`w-12 h-12 bg-gradient-to-r ${stat.gradient} rounded-lg flex items-center justify-center shadow-lg`}>
-                <span className="text-2xl">{stat.icon}</span>
+                <span className="text-2xl"><AppIcon name={stat.icon} /></span>
               </div>
               <span className={`text-sm font-semibold px-2 py-1 rounded-full ${
                 stat.changeType === 'increase' 

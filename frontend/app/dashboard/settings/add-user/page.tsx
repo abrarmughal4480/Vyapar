@@ -137,9 +137,9 @@ export default function AddUserPage() {
       
       if (!canAccessAddUser()) {
         setHasAccess(false);
-        console.log(`❌ Access DENIED: ${currentUserInfo?.email} (${currentUserInfo?.role}) cannot access add-user page`);
+        console.log(`Access DENIED: ${currentUserInfo?.email} (${currentUserInfo?.role}) cannot access add-user page`);
       } else {
-        console.log(`✅ Access GRANTED: ${currentUserInfo?.email} (${currentUserInfo?.role}) can access add-user page`);
+        console.log(`Access GRANTED: ${currentUserInfo?.email} (${currentUserInfo?.role}) can access add-user page`);
       }
     };
     

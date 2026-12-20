@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import { getToken } from '../../lib/auth'
 import { getSaleOrders, updateSaleOrderStatus, convertSaleOrderToInvoice, deleteSaleOrder } from '../../../http/saleOrders'
@@ -296,7 +297,7 @@ export default function SalesOrderPage() {
   const handleCreateSalesOrder = () => {
     // Check if user can add data
     if (!isClient || !canAddData()) {
-      console.log('❌ User cannot create sales orders');
+      console.log('User cannot create sales orders');
       return;
     }
     router.push('/dashboard/sales/create')
@@ -421,13 +422,13 @@ export default function SalesOrderPage() {
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <div className="flex items-center">
-            <span className="text-red-600 mr-2">⚠️</span>
+            <span className="text-red-600 mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <div className="text-red-800">{error}</div>
             <button 
               onClick={() => setError('')}
               className="ml-auto text-red-600 hover:text-red-800"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         </div>
@@ -442,21 +443,21 @@ export default function SalesOrderPage() {
       {/* Stats Grid (full width, responsive) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6">
         <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl">📝</div>
+          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl"><AppIcon name="📝" className="w-5 h-5 inline-block align-[-4px]" /></div>
           <div className="text-2xl font-bold text-blue-700">
             {filteredSalesOrders.length}
           </div>
           <div className="text-sm text-gray-500">Total Orders</div>
         </div>
         <div className="bg-gradient-to-br from-green-100 to-green-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-500 text-white mb-3 text-xl">✅</div>
+          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-500 text-white mb-3 text-xl"><AppIcon name="✅" className="w-5 h-5 inline-block align-[-4px]" /></div>
           <div className="text-2xl font-bold text-green-700">
             {completedCount}
           </div>
           <div className="text-sm text-gray-500">Completed</div>
         </div>
         <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl">🧾</div>
+          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl"><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></div>
           <div className="text-2xl font-bold text-orange-700">
             PKR {totalValue.toLocaleString()}
           </div>
@@ -469,7 +470,7 @@ export default function SalesOrderPage() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           {/* Modern Search Bar */}
           <div className="relative w-full md:w-80">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <input
               type="text"
               placeholder="Search orders..."

@@ -34,7 +34,7 @@ export default function JoinCompanyPage() {
   
   // Debug logging for joined companies
   React.useEffect(() => {
-    console.log('📊 Joined companies data:', {
+    console.log('Joined companies data:', {
       totalInvites: invites.length,
       joinedCompanies: joinedCompanies.length,
       joinedCompaniesData: joinedCompanies.map(c => ({
@@ -83,19 +83,19 @@ export default function JoinCompanyPage() {
           // If not in localStorage, try to get from token payload
           try {
             const tokenPayload = JSON.parse(atob(token.split('.')[1]));
-            console.log('🔍 Token payload:', tokenPayload);
+            console.log('Token payload:', tokenPayload);
             
             // If user is in company context, use originalUserId
             if (tokenPayload.originalUserId) {
               currentUserIdFromStorage = tokenPayload.originalUserId;
               setCurrentUserId(tokenPayload.originalUserId);
               localStorage.setItem('currentUserId', tokenPayload.originalUserId);
-              console.log('🏢 User in company context, using originalUserId:', tokenPayload.originalUserId);
+              console.log('User in company context, using originalUserId:', tokenPayload.originalUserId);
             } else if (tokenPayload.userId) {
               currentUserIdFromStorage = tokenPayload.userId;
               setCurrentUserId(tokenPayload.userId);
               localStorage.setItem('currentUserId', tokenPayload.userId);
-              console.log('👤 User in user context, using userId:', tokenPayload.userId);
+              console.log('User in user context, using userId:', tokenPayload.userId);
             } else if (tokenPayload.id) {
               currentUserIdFromStorage = tokenPayload.id;
               setCurrentUserId(tokenPayload.id);
@@ -103,7 +103,7 @@ export default function JoinCompanyPage() {
               console.log('🆔 Using token id:', tokenPayload.id);
             }
           } catch (e) {
-            console.error('❌ Error parsing token:', e);
+            console.error('Error parsing token:', e);
           }
         } else if (currentUserIdFromStorage) {
           setCurrentUserId(currentUserIdFromStorage);
@@ -113,7 +113,7 @@ export default function JoinCompanyPage() {
         if (token) {
           try {
             const tokenPayload = JSON.parse(atob(token.split('.')[1]));
-            console.log('🔄 Re-parsing token for user ID:', {
+            console.log('Re-parsing token for user ID:', {
               fullPayload: tokenPayload,
               hasOriginalUserId: !!tokenPayload.originalUserId,
               hasUserId: !!tokenPayload.userId,
@@ -125,39 +125,39 @@ export default function JoinCompanyPage() {
             // If user is in company context, use originalUserId
             if (tokenPayload.originalUserId) {
               const correctUserId = tokenPayload.originalUserId;
-              console.log('🏢 Found originalUserId in token:', correctUserId);
+              console.log('Found originalUserId in token:', correctUserId);
               if (currentUserId !== correctUserId) {
-                console.log('🔄 Updating currentUserId from', currentUserId, 'to', correctUserId);
+                console.log('Updating currentUserId from', currentUserId, 'to', correctUserId);
                 setCurrentUserId(correctUserId);
                 localStorage.setItem('currentUserId', correctUserId);
               } else {
-                console.log('✅ currentUserId already correct:', correctUserId);
+                console.log('currentUserId already correct:', correctUserId);
               }
             } else if (tokenPayload.userId) {
               const correctUserId = tokenPayload.userId;
-              console.log('👤 Found userId in token:', correctUserId);
+              console.log('Found userId in token:', correctUserId);
               if (currentUserId !== correctUserId) {
-                console.log('🔄 Updating currentUserId from', currentUserId, 'to', correctUserId);
+                console.log('Updating currentUserId from', currentUserId, 'to', correctUserId);
                 setCurrentUserId(correctUserId);
                 localStorage.setItem('currentUserId', correctUserId);
               } else {
-                console.log('✅ currentUserId already correct:', correctUserId);
+                console.log('currentUserId already correct:', correctUserId);
               }
             } else {
-              console.log('❌ No originalUserId or userId found in token, using id:', tokenPayload.id);
+              console.log('No originalUserId or userId found in token, using id:', tokenPayload.id);
               // Even if no originalUserId, we should use the id from token if it's different
               const correctUserId = tokenPayload.id;
               if (currentUserId !== correctUserId) {
-                console.log('🔄 Updating currentUserId from', currentUserId, 'to', correctUserId);
+                console.log('Updating currentUserId from', currentUserId, 'to', correctUserId);
                 setCurrentUserId(correctUserId);
                 localStorage.setItem('currentUserId', correctUserId);
-                console.log('✅ currentUserId updated to:', correctUserId);
+                console.log('currentUserId updated to:', correctUserId);
               } else {
-                console.log('✅ currentUserId already correct:', correctUserId);
+                console.log('currentUserId already correct:', correctUserId);
               }
             }
           } catch (e) {
-            console.error('❌ Error re-parsing token:', e);
+            console.error('Error re-parsing token:', e);
           }
         }
       } catch {
@@ -244,7 +244,7 @@ export default function JoinCompanyPage() {
     try {
       const originalToken = localStorage.getItem('token');
       if (!originalToken) {
-        console.error('❌ No token found in localStorage');
+        console.error('No token found in localStorage');
         return;
       }
 
@@ -252,7 +252,7 @@ export default function JoinCompanyPage() {
       const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
       const url = `${API_BASE_URL}/auth/switch-context`;
       
-      console.log('🔄 Starting company switch:', {
+      console.log('Starting company switch:', {
         companyId,
         url,
         hasToken: !!originalToken,
@@ -270,7 +270,7 @@ export default function JoinCompanyPage() {
         })
       });
 
-      console.log('📡 API Response received:', {
+      console.log('API Response received:', {
         status: response.status,
         statusText: response.statusText,
         ok: response.ok,
@@ -279,13 +279,13 @@ export default function JoinCompanyPage() {
 
       if (response.ok) {
         const data = await response.json();
-        console.log('✅ Company switch successful:', data);
+        console.log('Company switch successful:', data);
         
         // Update localStorage with new token
         localStorage.setItem('token', data.token);
         localStorage.setItem('originalToken', originalToken); // Keep original for reset
         
-        console.log('💾 Token updated in localStorage');
+        console.log('Token updated in localStorage');
         
         // Notify session manager about token change
         try {
@@ -303,12 +303,12 @@ export default function JoinCompanyPage() {
 
         // Auto refresh page after 1 second to update all components
         setTimeout(() => {
-          console.log('🔄 Refreshing page...');
+          console.log('Refreshing page...');
           window.location.reload();
         }, 1000);
       } else {
         const errorData = await response.json().catch(() => ({ message: 'Failed to parse error response' }));
-        console.error('❌ Company switch failed:', {
+        console.error('Company switch failed:', {
           status: response.status,
           statusText: response.statusText,
           error: errorData
@@ -321,7 +321,7 @@ export default function JoinCompanyPage() {
         });
       }
     } catch (error) {
-      console.error('💥 Company switch error:', error);
+      console.error('Company switch error:', error);
       setToast({
         show: true,
         message: `Error switching context: ${error instanceof Error ? error.message : 'Unknown error'}`,
@@ -333,10 +333,10 @@ export default function JoinCompanyPage() {
   // Function to reset JWT token to original user
   const resetJWTTokenToUser = async () => {
     try {
-      console.log('🔄 Resetting to user context...');
+      console.log('Resetting to user context...');
       const originalToken = localStorage.getItem('originalToken');
       if (originalToken) {
-        console.log('✅ Original token found, switching back');
+        console.log('Original token found, switching back');
         localStorage.setItem('token', originalToken);
         localStorage.removeItem('originalToken');
         
@@ -356,14 +356,14 @@ export default function JoinCompanyPage() {
 
         // Auto refresh page after 1 second to update all components
         setTimeout(() => {
-          console.log('🔄 Refreshing page after user context reset...');
+          console.log('Refreshing page after user context reset...');
           window.location.reload();
         }, 1000);
       } else {
-        console.log('❌ No original token found');
+        console.log('No original token found');
       }
     } catch (error) {
-      console.error('💥 Error resetting to user context:', error);
+      console.error('Error resetting to user context:', error);
     }
   };
 
@@ -390,7 +390,7 @@ export default function JoinCompanyPage() {
                   <select
                   value={selectedCompany || ''}
                   onChange={async (e) => {
-                    console.log('🎯 Company dropdown changed:', {
+                    console.log('Company dropdown changed:', {
                       selectedValue: e.target.value,
                       currentUserId,
                       joinedCompanies: joinedCompanies.length
@@ -403,7 +403,7 @@ export default function JoinCompanyPage() {
                       // The user is joining the company that invited them, so we use requestedBy as the company ID
                       let newCompanyId = selectedInvite ? selectedInvite.requestedBy : null;
                       
-                      console.log('🔍 Company selection details:', {
+                      console.log('Company selection details:', {
                         selectedInvite,
                         newCompanyId,
                         oldCompanyId,
@@ -426,19 +426,19 @@ export default function JoinCompanyPage() {
                       // Handle company context switching
                       if (!e.target.value) {
                         // Empty selection = My Own Company - reset to user context
-                        console.log('🏠 Switching to own company - resetting to user context');
+                        console.log('Switching to own company - resetting to user context');
                         await resetJWTTokenToUser();
                       } else if (newCompanyId && newCompanyId !== oldCompanyId) {
                         // Company selected - switch to company context
-                        console.log('🔄 Calling updateJWTTokenWithCompanyContext with:', newCompanyId);
+                        console.log('Calling updateJWTTokenWithCompanyContext with:', newCompanyId);
                         await updateJWTTokenWithCompanyContext(newCompanyId);
                       } else {
-                        console.log('⚠️ No action needed - same company selected');
+                        console.log('No action needed - same company selected');
                       }
                     } catch (error) {
-                      console.error('💥 Error switching company context:', error);
+                      console.error('Error switching company context:', error);
                     } finally {
-                      console.log('🏁 Company switch process completed');
+                      console.log('Company switch process completed');
                       setCompanySwitchLoading(false);
                     }
                   }}

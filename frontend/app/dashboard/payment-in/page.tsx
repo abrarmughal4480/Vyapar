@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, Suspense } from "react";
+import AppIcon from '../../components/AppIcon';
 import { getPaymentRecords, getSaleById, deletePayment } from "@/http/sales";
 import { jwtDecode } from "jwt-decode";
 import Toast from "../../components/Toast";
@@ -299,7 +300,7 @@ const PaymentInPageContent = () => {
           <div className="text-sm text-gray-500">Total Received</div>
         </div>
         <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl">💰</div>
+          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl"><AppIcon name="💰" className="w-5 h-5 inline-block align-[-4px]" /></div>
           <div className="text-2xl font-bold text-blue-700">
             PKR {Number(filteredStats.totalGrandTotal || 0).toLocaleString()}
           </div>
@@ -311,7 +312,7 @@ const PaymentInPageContent = () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           {/* Search Bar */}
           <div className="relative w-full md:w-80">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <input
               type="text"
               placeholder="Search payments..."
@@ -575,7 +576,7 @@ const PaymentInPageContent = () => {
                   }}
                   className="text-gray-400 hover:text-gray-600 text-2xl"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>

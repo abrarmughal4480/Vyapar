@@ -106,7 +106,7 @@ const ReportsSidebar: React.FC<ReportsSidebarProps> = ({ activeTab, onTabChange 
   
   // Auto-detect active tab based on current pathname
   React.useEffect(() => {
-    console.log('🔍 ReportsSidebar - Current pathname:', pathname);
+    console.log('ReportsSidebar - Current pathname:', pathname);
     
     const allTabs = [...reportTabs, ...partyReportTabs, ...itemStockReportTabs];
     const currentTab = allTabs.find(tab => {
@@ -115,13 +115,13 @@ const ReportsSidebar: React.FC<ReportsSidebarProps> = ({ activeTab, onTabChange 
       return isMatch;
     });
     
-    console.log('✅ Found active tab:', currentTab?.name);
+    console.log('Found active tab:', currentTab?.name);
     
     if (currentTab) {
-      console.log('🔄 Setting active tab to:', currentTab.id);
+      console.log('Setting active tab to:', currentTab.id);
       onTabChange(currentTab.id);
     } else {
-      console.log('❌ No matching tab found for pathname:', pathname);
+      console.log('No matching tab found for pathname:', pathname);
     }
   }, [pathname, onTabChange]);
   

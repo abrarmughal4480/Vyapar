@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
 
   output: 'export',
   // Remove standalone output for Next.js 14 compatibility

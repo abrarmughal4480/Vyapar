@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, RefObject, Suspense } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Printer } from 'lucide-react';
 import Toast from '../../../components/Toast';
@@ -1508,7 +1509,7 @@ const AddSalePageWithSearchParams = () => {
               className="text-gray-400 hover:text-gray-600 text-xl sm:text-2xl p-1"
               aria-label="Cancel"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         </div>
@@ -1629,7 +1630,7 @@ const AddSalePageWithSearchParams = () => {
           <div className={`bg-white px-6 py-6 w-full rounded-b-2xl ${formErrors.items ? 'border-2 border-red-300' : ''}`}>
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold text-blue-800 flex items-center gap-2">
-                <span>🛒</span> Items
+                <span><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></span> Items
               </h2>
               <button
                 type="button"
@@ -2035,7 +2036,7 @@ const AddSalePageWithSearchParams = () => {
                       onClick={removeImage}
                       className="flex items-center gap-2 px-3 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-all duration-200"
                     >
-                      <span>🗑️</span>
+                      <span><AppIcon name="🗑️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       <span className="font-medium">Remove</span>
                     </button>
                   )}
@@ -2071,7 +2072,7 @@ const AddSalePageWithSearchParams = () => {
                 {/* Discount */}
                 <div className="w-full sm:w-auto sm:min-w-[200px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>💸</span> Discount
+                    <span><AppIcon name="💸" className="w-5 h-5 inline-block align-[-4px]" /></span> Discount
                   </label>
                   <div className="flex flex-row items-center gap-2">
                     <div className="flex flex-col flex-1">
@@ -2113,7 +2114,7 @@ const AddSalePageWithSearchParams = () => {
                 {/* Tax */}
                 <div className="w-full sm:w-auto sm:min-w-[200px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>🧾</span> Tax
+                    <span><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></span> Tax
                   </label>
                   <div className="flex flex-row items-center gap-2">
                     <input
@@ -2153,7 +2154,7 @@ const AddSalePageWithSearchParams = () => {
                 {/* Payment Method */}
                 <div className="w-full lg:min-w-[280px] lg:max-w-[320px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>💳</span> Select Payment Method
+                    <span><AppIcon name="💳" className="w-5 h-5 inline-block align-[-4px]" /></span> Select Payment Method
                   </label>
                   <div className="flex flex-col">
                     <PaymentMethodDropdown

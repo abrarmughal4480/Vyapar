@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation';
 import ReactDOM from 'react-dom';
 import Toast from '../../components/Toast';
@@ -1549,7 +1550,7 @@ export default function AddPurchasePage() {
                   className="text-gray-400 hover:text-gray-600 text-2xl"
                   aria-label="Cancel"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>
@@ -1660,7 +1661,7 @@ export default function AddPurchasePage() {
                               ) : (
                                 <li className="px-4 py-3 text-center">
                                   <div className="text-gray-500 text-sm">
-                                    <div className="text-gray-400 mb-1">📂</div>
+                                    <div className="text-gray-400 mb-1"><AppIcon name="📂" className="w-5 h-5 inline-block align-[-4px]" /></div>
                                     <div>No categories found</div>
                                     <div className="text-xs text-gray-400 mt-1">Create some expenses first</div>
                                   </div>
@@ -1775,7 +1776,7 @@ export default function AddPurchasePage() {
                                 ) : (
                                   <li className="px-4 py-3 text-center">
                                     <div className="text-gray-500 text-sm">
-                                      <div className="text-gray-400 mb-1">👥</div>
+                                      <div className="text-gray-400 mb-1"><AppIcon name="👥" className="w-5 h-5 inline-block align-[-4px]" /></div>
                                       <div>No parties found</div>
                                       <div className="text-xs text-gray-400 mt-1">Create some parties first</div>
                                     </div>
@@ -1962,7 +1963,7 @@ export default function AddPurchasePage() {
               <div className={`bg-white px-6 py-6 w-full rounded-b-2xl ${formErrors.items ? 'border-2 border-red-300' : ''}`}>
                 <div className="flex justify-between items-center mb-4">
                   <h2 className="text-lg font-semibold text-blue-800 flex items-center gap-2">
-                    <span>🛒</span> Items
+                    <span><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></span> Items
                   </h2>
                   <button
                     type="button"
@@ -2169,7 +2170,7 @@ export default function AddPurchasePage() {
                                     // Show "No items found" message
                                     <li className="px-4 py-3 text-center">
                                       <div className="text-gray-500 text-sm">
-                                        <div className="text-gray-400 mb-1">📦</div>
+                                        <div className="text-gray-400 mb-1"><AppIcon name="📦" className="w-5 h-5 inline-block align-[-4px]" /></div>
                                         <div>No expense items found</div>
                                         <div className="text-xs text-gray-400 mt-1">Create some expenses first</div>
                                       </div>
@@ -2834,7 +2835,7 @@ export default function AddPurchasePage() {
                             onClick={removeImage}
                             className="flex items-center gap-2 px-3 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-all duration-200"
                           >
-                            <span>🗑️</span>
+                            <span><AppIcon name="🗑️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                             <span className="font-medium">Remove</span>
                           </button>
                         )}
@@ -2871,7 +2872,7 @@ export default function AddPurchasePage() {
                     {!isFromExpenses && (
                       <div className="w-full sm:w-auto sm:min-w-[200px]">
                         <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                          <span>💸</span> Discount
+                          <span><AppIcon name="💸" className="w-5 h-5 inline-block align-[-4px]" /></span> Discount
                         </label>
                         <div className="flex flex-row items-center gap-2">
                           <div className="flex flex-col flex-1">
@@ -2914,7 +2915,7 @@ export default function AddPurchasePage() {
                     {!isFromExpenses && (
                       <div className="w-full sm:w-auto sm:min-w-[200px]">
                         <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                          <span>🧾</span> Tax
+                          <span><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></span> Tax
                         </label>
                         <div className="flex flex-row items-center gap-2">
                           <input
@@ -2955,7 +2956,7 @@ export default function AddPurchasePage() {
                     {/* Payment Method */}
                     <div className="w-full lg:min-w-[280px] lg:max-w-[320px]">
                       <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                        <span>💳</span> Payment Method
+                        <span><AppIcon name="💳" className="w-5 h-5 inline-block align-[-4px]" /></span> Payment Method
                       </label>
                       <PaymentMethodDropdown
                         value={newPurchase.paymentType}
@@ -3030,7 +3031,7 @@ export default function AddPurchasePage() {
                     {/* Totals */}
                     <div className="w-full lg:min-w-[280px]">
                       <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                        <span>💰</span> {isFromExpenses ? 'Total' : 'Totals'}
+                        <span><AppIcon name="💰" className="w-5 h-5 inline-block align-[-4px]" /></span> {isFromExpenses ? 'Total' : 'Totals'}
                       </label>
                       {isFromExpenses ? (
                         // Simple total for expenses

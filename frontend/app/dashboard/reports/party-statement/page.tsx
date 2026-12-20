@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { Search, BarChart3, Printer, ChevronDown, Eye, Edit, Trash2, Download, Filter, Calendar, Share2, AlertCircle } from 'lucide-react';
 import { jwtDecode } from 'jwt-decode';
 import { fetchPartiesByUserId } from '@/http/parties';
@@ -898,7 +899,7 @@ const PartyStatementPage = () => {
       {selectedParty && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-4 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-2 text-lg">💰</div>
+            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-blue-500 text-white mb-2 text-lg"><AppIcon name="💰" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className={`text-lg font-bold ${(summaryTotals.totalReceivable - summaryTotals.totalPayable) >= 0 ? 'text-green-700' : 'text-red-700'}`}>
               {formatCurrency(summaryTotals.totalReceivable - summaryTotals.totalPayable)}
             </div>
@@ -908,7 +909,7 @@ const PartyStatementPage = () => {
             </div>
           </div>
           <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-4 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-2 text-lg">📋</div>
+            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-orange-500 text-white mb-2 text-lg"><AppIcon name="📋" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className={`text-lg font-bold ${summaryTotals.totalReceivable >= 0 ? 'text-orange-700' : 'text-red-700'}`}>
               {formatCurrency(summaryTotals.totalReceivable)}
             </div>
@@ -918,7 +919,7 @@ const PartyStatementPage = () => {
             </div>
           </div>
           <div className="bg-gradient-to-br from-red-100 to-red-50 p-4 rounded-xl shadow group hover:shadow-md transition-all flex flex-col items-start">
-            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-500 text-white mb-2 text-lg">📉</div>
+            <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-red-500 text-white mb-2 text-lg"><AppIcon name="📉" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className={`text-lg font-bold ${summaryTotals.totalPayable >= 0 ? 'text-green-700' : 'text-red-700'}`}>
               {formatCurrency(summaryTotals.totalPayable)}
             </div>

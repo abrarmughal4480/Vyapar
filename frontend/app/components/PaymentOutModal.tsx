@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from 'react';
+import AppIcon from './AppIcon';
 import ReactDOM from 'react-dom';
 import { makePayment, getPurchasesByUser, makeBulkPaymentToParty, editPaymentOut } from '@/http/purchases';
 import Toast from './Toast';
@@ -423,7 +424,7 @@ const PaymentOutModal: React.FC<PaymentOutModalProps> = ({ isOpen, onClose, part
             <button onClick={() => setShowSettings(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontSize: 26, marginRight: 8 }} title="Settings">
               <Settings size={26} />
             </button>
-            <button onClick={onClose} style={{ fontSize: 28, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}>✕</button>
+            <button onClick={onClose} style={{ fontSize: 28, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
           </div>
         </div>
         
@@ -552,7 +553,7 @@ const PaymentOutModal: React.FC<PaymentOutModalProps> = ({ isOpen, onClose, part
                     cursor: 'pointer',
                     transition: 'background 0.2s',
                   }}>
-                    <span style={{ fontSize: 18, marginRight: 8 }}>📷</span> Choose Image
+                    <span style={{ fontSize: 18, marginRight: 8 }}><AppIcon name="📷" className="w-5 h-5 inline-block align-[-4px]" /></span> Choose Image
                     <input
                       type="file"
                       accept="image/*"
@@ -564,7 +565,7 @@ const PaymentOutModal: React.FC<PaymentOutModalProps> = ({ isOpen, onClose, part
                     <span style={{ color: '#334155', fontSize: 14, fontWeight: 500, maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{imageName}</span>
                   )}
                   {image && (
-                    <button onClick={handleRemoveImage} style={{ marginLeft: 4, background: 'none', border: 'none', color: '#e11d48', fontSize: 20, cursor: 'pointer', lineHeight: 1 }} title="Remove image">✕</button>
+                    <button onClick={handleRemoveImage} style={{ marginLeft: 4, background: 'none', border: 'none', color: '#e11d48', fontSize: 20, cursor: 'pointer', lineHeight: 1 }} title="Remove image"><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
                   )}
                 </div>
                 {imagePreview && (
@@ -706,7 +707,7 @@ const PaymentOutModal: React.FC<PaymentOutModalProps> = ({ isOpen, onClose, part
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '24px 24px 0 24px' }}>
               <h3 style={{ fontSize: 20, fontWeight: 700, color: '#1e293b' }}>Settings</h3>
-              <button onClick={() => setShowSettings(false)} style={{ fontSize: 24, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}>✕</button>
+              <button onClick={() => setShowSettings(false)} style={{ fontSize: 24, color: '#64748b', background: 'none', border: 'none', cursor: 'pointer', lineHeight: 1 }}><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
             </div>
             <div style={{ padding: 24, color: '#334155', fontSize: 16 }}>
               Add your settings here...

@@ -241,7 +241,7 @@ const printThermalInvoice = async (data: typeof defaultInvoiceData) => {
     await printer.feed(1);
     await printer.cut();
     
-    alert('✅ Invoice printed successfully!');
+    alert('Invoice printed successfully!');
     
   } catch (error) {
     console.error('Print failed:', error);

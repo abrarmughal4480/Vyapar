@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import AppIcon from '../components/AppIcon';
 import { useRouter } from 'next/navigation';
 import {
   BarChart3,
@@ -188,13 +189,13 @@ export default function Dashboard() {
   // Check license generator permission based on user role from API
   useEffect(() => {
     if (userRoleFromAPI === 'superadmin') {
-      console.log('🔍 License Generator Check - User Email:', userEmailFromAPI);
-      console.log('🔑 License Generator: Show button for superadmin user');
+      console.log('License Generator Check - User Email:', userEmailFromAPI);
+      console.log('License Generator: Show button for superadmin user');
       
       // Show license generator for any superadmin user
       setShowLicenseGenerator(true);
     } else {
-      console.log('❌ User is not superadmin, role:', userRoleFromAPI, 'email:', userEmailFromAPI);
+      console.log('User is not superadmin, role:', userRoleFromAPI, 'email:', userEmailFromAPI);
       setShowLicenseGenerator(false);
     }
   }, [userRoleFromAPI, userEmailFromAPI]);
@@ -230,15 +231,15 @@ export default function Dashboard() {
             // User joined a company - use the joined company's ID
             dataId = user.businessId;
             setShowSalesOverview(false);
-            console.log('🚫 Hiding sales overview for company user');
+            console.log('Hiding sales overview for company user');
           } else {
             // Individual user - use their own ID
             dataId = user._id;
             setShowSalesOverview(true);
-            console.log('✅ Showing sales overview for individual user');
+            console.log('Showing sales overview for individual user');
           }
           
-          console.log('🔍 Fetching data for:', {
+          console.log('Fetching data for:', {
             userId: user._id,
             dataId: dataId,
             userEmail: user.email,
@@ -293,7 +294,7 @@ export default function Dashboard() {
             role = storedUser.role || 'user';
           }
           
-          console.log('🔐 Dashboard User Role:', {
+          console.log('Dashboard User Role:', {
             email: data.user?.email,
             role: role,
             fromAPI: !!data.user?.role,
@@ -428,24 +429,24 @@ export default function Dashboard() {
       const result = await response.json();
       
       if (response.ok && result.success) {
-        alert(`✅ User ${resetUserEmail} has been reset successfully!\n\nAll business data has been cleared but the account is preserved.`);
+        alert(`User ${resetUserEmail} has been reset successfully!\n\nAll business data has been cleared but the account is preserved.`);
         setResetUserEmail('');
         setResetConfirmationText('');
         setShowConfirmationStep(false);
         setShowResetUserModal(false);
         document.body.style.overflow = 'auto';
       } else if (response.status === 401) {
-        alert(`❌ Session expired. Please refresh the page and try again.`);
+        alert(`Session expired. Please refresh the page and try again.`);
         // Optionally redirect to login
         setTimeout(() => {
           window.location.reload();
         }, 2000);
       } else {
-        alert(`❌ Failed to reset user: ${result.message || 'Unknown error'}`);
+        alert(`Failed to reset user: ${result.message || 'Unknown error'}`);
       }
     } catch (error) {
       console.error('Error resetting user:', error);
-      alert('❌ Error resetting user. Please try again.');
+      alert('Error resetting user. Please try again.');
     } finally {
       setIsResettingUser(false);
     }
@@ -553,7 +554,7 @@ export default function Dashboard() {
       title: 'Total Revenue',
       value: `PKR ${(businessStats.totalRevenue ?? 0).toLocaleString()}`,
       change: `${businessStats.revenueChange !== undefined ? (businessStats.revenueChange >= 0 ? '+' : '') + businessStats.revenueChange.toFixed(1) + '%' : ''}`,
-      icon: DollarSign,
+      icon: TrendingUp,
       color: businessStats.revenueChange !== undefined ? (businessStats.revenueChange >= 0 ? 'text-emerald-600' : 'text-red-600') : 'text-emerald-600',
       bgGradient: 'from-emerald-500 to-teal-600',
       bgLight: 'bg-emerald-50',
@@ -613,7 +614,7 @@ export default function Dashboard() {
       title: 'Cash In Hand',
       value: `PKR ${(businessStats.cashInHand ?? 0).toLocaleString()}`,
       change: '',
-      icon: DollarSign,
+      icon: TrendingUp,
       color: 'text-purple-600',
       bgGradient: 'from-purple-500 to-indigo-600',
       bgLight: 'bg-purple-50',
@@ -684,15 +685,15 @@ export default function Dashboard() {
 
         // Check if user can access dashboard
         if (!canAccessDashboard()) {
-          console.log(`🚫 Dashboard Access DENIED: Redirecting ${userInfo.role} (${userInfo.email}) to parties page.`);
+          console.log(`Dashboard Access DENIED: Redirecting ${userInfo.role} (${userInfo.email}) to parties page.`);
           router.push('/dashboard/parties');
           return;
         } else {
-          console.log(`✅ Dashboard Access GRANTED: ${userInfo.role} (${userInfo.email}) can access dashboard.`);
+          console.log(`Dashboard Access GRANTED: ${userInfo.role} (${userInfo.email}) can access dashboard.`);
         }
       } else {
         // If no user info available, allow access (fallback for Default Admin)
-        console.log('⚠️ No user info available, allowing dashboard access as fallback');
+        console.log('No user info available, allowing dashboard access as fallback');
       }
       setIsCheckingAccess(false);
     };
@@ -712,33 +713,11 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 relative overflow-hidden" style={{ zoom: '0.9' }}>
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-10 -left-10 w-72 h-72 bg-gradient-to-br from-blue-400/10 to-purple-600/10 rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
-        <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-br from-purple-400/10 to-pink-600/10 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
-        <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-gradient-to-br from-pink-400/10 to-indigo-600/10 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
-      </div>
-
+    <div className="min-h-screen bg-gray-50 relative" style={{ zoom: '0.9' }}>
+      
       {/* Enhanced Header */}
       <header className="relative bg-white/70 backdrop-blur-xl shadow-lg border-b border-white/20 w-full px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center py-3 sm:py-0 sm:h-20 gap-3 sm:gap-0">
-          {/* Logo and Title Section */}
-          <div className="flex items-center space-x-3 sm:space-x-4 w-full sm:w-auto">
-            <div className="relative flex-shrink-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
-                <span className="text-lg sm:text-xl font-bold text-white">TD</span>
-              </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-emerald-500 rounded-full animate-pulse"></div>
-            </div>
-            <div className="flex-1 min-w-0">
-              <h1 className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent leading-tight">
-                TradeDesk Dashboard
-              </h1>
-              <p className="text-xs sm:text-sm text-gray-500 hidden sm:block">Business Management System</p>
-            </div>
-          </div>
-
+        <div className="flex justify-end items-center py-3 sm:h-16">
           {/* Action Buttons Section */}
           <div className="flex items-center justify-end space-x-2 sm:space-x-3 w-full sm:w-auto">
             {/* Support Button - Mobile Optimized */}
@@ -758,7 +737,7 @@ export default function Dashboard() {
                 className="flex items-center justify-center sm:justify-start space-x-1 sm:space-x-2 px-2 sm:px-3 md:px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-lg sm:rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all duration-200 shadow-lg hover:shadow-xl group flex-1 sm:flex-none"
                 title="License Key Generator"
               >
-                <span className="text-base sm:text-lg">🔑</span>
+                <span className="text-base sm:text-lg"><AppIcon name="🔑" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <span className="text-xs sm:text-sm font-semibold hidden xs:block">License</span>
               </button>
             )}
@@ -770,7 +749,7 @@ export default function Dashboard() {
                 className="flex items-center justify-center sm:justify-start space-x-1 sm:space-x-2 px-2 sm:px-3 md:px-4 py-2 bg-gradient-to-r from-red-600 to-pink-600 text-white rounded-lg sm:rounded-xl hover:from-red-700 hover:to-pink-700 transition-all duration-200 shadow-lg hover:shadow-xl group flex-1 sm:flex-none"
                 title="Reset User Data"
               >
-                <span className="text-base sm:text-lg">🔄</span>
+                <span className="text-base sm:text-lg"><AppIcon name="🔄" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <span className="text-xs sm:text-sm font-semibold hidden xs:block">Reset User</span>
               </button>
             )}
@@ -816,12 +795,10 @@ export default function Dashboard() {
         {/* Enhanced Welcome Section */}
         <div className="mb-6 sm:mb-8">
           <div className="flex items-center space-x-2 sm:space-x-3 mb-2 sm:mb-3">
-            <Sparkles className="w-5 h-5 sm:w-7 sm:h-7 text-yellow-500 animate-pulse" />
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 bg-clip-text text-transparent leading-tight">
-              Welcome back, {user ? user.businessName : 'Business'}!
-            </h2>
+            
+            <h2 className="text-xl sm:text-2xl font-semibold text-gray-900">{user ? user.businessName : 'Business'}</h2>
           </div>
-          <p className="text-sm sm:text-lg text-gray-600 ml-7 sm:ml-10">Here's what's happening with your business today.</p>
+          <p className="text-sm text-gray-500">Today at a glance.</p>
         </div>
 
         {/* Enhanced Stats Grid */}
@@ -829,7 +806,7 @@ export default function Dashboard() {
           {dashboardStats.map((stat, index) => (
             <div
               key={index}
-              className={`group relative bg-white/70 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-lg border border-white/20 p-4 sm:p-6 hover:shadow-2xl hover:-translate-y-1 sm:hover:-translate-y-2 transition-all duration-300 ${stat.onClick !== undefined ? 'cursor-pointer' : ''}`}
+              className={`relative bg-white rounded-xl border border-gray-200 p-4 sm:p-5 ${stat.onClick !== undefined ? 'cursor-pointer hover:border-gray-300' : ''}`}
               onClick={stat.onClick}
             >
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between">
@@ -846,16 +823,7 @@ export default function Dashboard() {
                     <span className="text-xs text-gray-500">from last month</span>
                   </div>
                 </div>
-                <div className="relative flex-shrink-0 self-center sm:self-start">
-                  <div className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 bg-gradient-to-br ${stat.bgGradient} rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                    <stat.icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white" />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent rounded-xl sm:rounded-2xl"></div>
-                </div>
-              </div>
-
-              {/* Animated background gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-br ${stat.bgGradient} rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+                <div className="flex-shrink-0 self-start text-gray-400"><stat.icon className="w-5 h-5" /></div></div>
             </div>
           ))}
         </div>
@@ -879,7 +847,7 @@ export default function Dashboard() {
                 >
                   <div className="relative z-10">
                     <div className="text-lg sm:text-xl mb-1 group-hover:scale-110 transition-transform duration-200">
-                      {action.icon}
+                      <AppIcon name={action.icon} />
                     </div>
                     <span className="text-xs font-semibold block leading-tight">
                       {action.title}
@@ -1416,7 +1384,7 @@ export default function Dashboard() {
                 <div className="flex items-start">
                   <AlertTriangle className="w-5 h-5 text-red-600 mr-3 mt-0.5 flex-shrink-0" />
                   <div>
-                    <h3 className="font-semibold text-red-800 mb-2">⚠️ DANGER: Irreversible Action</h3>
+                    <h3 className="font-semibold text-red-800 mb-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /> DANGER: Irreversible Action</h3>
                     <p className="text-sm text-red-700 mb-2">
                       This will permanently delete ALL business data for the specified user:
                     </p>
@@ -1459,7 +1427,7 @@ export default function Dashboard() {
                   disabled={isResettingUser || !resetUserEmail.trim()}
                   className="flex-1 bg-gradient-to-r from-red-600 to-pink-600 text-white py-2 px-4 rounded-lg hover:from-red-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center justify-center"
                 >
-                  <span className="mr-2">⚠️</span>
+                  <span className="mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   Proceed to Confirmation
                 </button>
                 <button
@@ -1517,7 +1485,7 @@ export default function Dashboard() {
                     </>
                   ) : (
                     <>
-                      <span className="mr-2">🔥</span>
+                      <span className="mr-2"><AppIcon name="🔥" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       CONFIRM RESET USER DATA
                     </>
                   )}

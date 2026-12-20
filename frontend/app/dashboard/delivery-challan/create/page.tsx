@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react'
+import AppIcon from '../../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import Toast from '../../../components/Toast'
 import { CustomDropdown, type DropdownOption } from '../../../components/CustomDropdown'
@@ -368,13 +369,13 @@ function ItemRow({
                 <div className="text-gray-500 text-sm">
                   {itemSuggestions.length === 0 ? (
                     <div>
-                      <div className="text-gray-400 mb-1">📦</div>
+                      <div className="text-gray-400 mb-1"><AppIcon name="📦" className="w-5 h-5 inline-block align-[-4px]" /></div>
                       <div>No items available</div>
                       <div className="text-xs text-gray-400 mt-1">Add items in the Items section first</div>
                     </div>
                   ) : (
                     <div>
-                      <div className="text-gray-400 mb-1">🔍</div>
+                      <div className="text-gray-400 mb-1"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></div>
                       <div>No matching items</div>
                       <div className="text-xs text-gray-400 mt-1">Try a different search term</div>
                     </div>
@@ -975,7 +976,7 @@ export default function CreateSalesOrderPage() {
             className="text-gray-400 hover:text-gray-600 text-2xl"
             aria-label="Cancel"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
 
@@ -985,13 +986,13 @@ export default function CreateSalesOrderPage() {
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
               <div className="flex items-center">
-                <span className="text-red-600 mr-2">⚠️</span>
+                <span className="text-red-600 mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <div className="text-red-800">{error}</div>
                 <button 
                   onClick={() => setError('')}
                   className="ml-auto text-red-600 hover:text-red-800"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>
@@ -1114,7 +1115,7 @@ export default function CreateSalesOrderPage() {
           <div className={`bg-white px-6 py-6 w-full rounded-b-2xl`}>
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold text-blue-800 flex items-center gap-2">
-                <span>🛒</span> Items
+                <span><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></span> Items
               </h2>
               <button
                 type="button"
@@ -1195,7 +1196,7 @@ export default function CreateSalesOrderPage() {
                       onClick={removeImage}
                       className="flex items-center gap-2 px-3 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-all duration-200"
                     >
-                      <span>🗑️</span>
+                      <span><AppIcon name="🗑️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       <span className="font-medium">Remove</span>
                     </button>
                   )}
@@ -1229,7 +1230,7 @@ export default function CreateSalesOrderPage() {
               {/* Discount */}
               <div>
                 <label className="block text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                  <span>💸</span> Discount
+                  <span><AppIcon name="💸" className="w-5 h-5 inline-block align-[-4px]" /></span> Discount
                 </label>
                 <div className="flex flex-row items-center gap-2">
                   <div className="flex flex-col flex-1">
@@ -1270,7 +1271,7 @@ export default function CreateSalesOrderPage() {
               {/* Tax */}
               <div>
                 <label className="block text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                  <span>🧾</span> Tax
+                  <span><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></span> Tax
                 </label>
                 <div className="flex flex-row items-center gap-2">
                   <input
@@ -1306,7 +1307,7 @@ export default function CreateSalesOrderPage() {
               {/* Payment Type (optional, can be left out if not in sale order) */}
               <div>
                 <label className="block text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                  <span>💳</span> Payment Type
+                  <span><AppIcon name="💳" className="w-5 h-5 inline-block align-[-4px]" /></span> Payment Type
                 </label>
                 <div className="flex flex-col">
                   <PaymentMethodDropdown

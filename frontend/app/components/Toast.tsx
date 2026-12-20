@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import AppIcon from './AppIcon';
 
 interface ToastProps {
   message: string;
@@ -19,9 +20,9 @@ const Toast: React.FC<ToastProps> = ({ message, type = 'success', onClose }) => 
       role="alert"
     >
       {type === 'success' ? (
-        <span className="text-xl">✅</span>
+        <span className="text-xl"><AppIcon name="✅" className="w-5 h-5 inline-block align-[-4px]" /></span>
       ) : (
-        <span className="text-xl">❌</span>
+        <span className="text-xl"><AppIcon name="❌" className="w-5 h-5 inline-block align-[-4px]" /></span>
       )}
       <span className="font-medium">{message}</span>
       <button onClick={onClose} className="ml-4 text-white text-lg hover:text-gray-200">×</button>

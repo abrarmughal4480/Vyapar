@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import { useExport, ExportColumn } from '../../hooks/useExport'
 import { getItems, deleteItem } from '../../../http/items'
@@ -441,12 +442,12 @@ export default function ItemsPage() {
                 onClick={importItems}
                 className="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 flex items-center justify-center space-x-2 transition-colors"
               >
-                <span>📤</span>
+                <span><AppIcon name="📤" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <span>Import</span>
               </button>
             ) : (
               <div className="w-full md:w-auto px-4 py-2 border border-gray-300 rounded-lg text-gray-400 flex items-center justify-center space-x-2">
-                <span>📤</span>
+                <span><AppIcon name="📤" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <span>Import (Restricted)</span>
               </div>
             )}
@@ -484,24 +485,24 @@ export default function ItemsPage() {
 
       {/* Stats Cards - colored icons, backgrounds, hover */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6">
-        <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl">📦</div>
-          <div className="text-2xl font-bold text-blue-700">{stats.totalItems}</div>
+        <div className="bg-white border border-gray-200 p-5 rounded-xl flex flex-col items-start">
+          <div className="text-gray-400 mb-3"><AppIcon name="📦" className="w-5 h-5 inline-block align-[-4px]" /></div>
+          <div className="text-2xl font-semibold text-gray-900">{stats.totalItems}</div>
           <div className="text-sm text-gray-500">Total Items</div>
         </div>
-        <div className="bg-gradient-to-br from-green-100 to-green-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-green-500 text-white mb-3 text-xl">PKR</div>
-          <div className="text-2xl font-bold text-green-700">PKR {(stats.totalValue ?? 0).toLocaleString()}</div>
+        <div className="bg-white border border-gray-200 p-5 rounded-xl flex flex-col items-start">
+          <div className="text-gray-400 mb-3"><AppIcon name="💰" /></div>
+          <div className="text-2xl font-semibold text-gray-900">PKR {(stats.totalValue ?? 0).toLocaleString()}</div>
           <div className="text-sm text-gray-500">Total Value</div>
         </div>
-        <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl">⚠️</div>
-          <div className="text-2xl font-bold text-orange-700">{stats.lowStockItems}</div>
+        <div className="bg-white border border-gray-200 p-5 rounded-xl flex flex-col items-start">
+          <div className="text-gray-400 mb-3"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></div>
+          <div className="text-2xl font-semibold text-gray-900">{stats.lowStockItems}</div>
           <div className="text-sm text-gray-500">Low Stock</div>
         </div>
-        <div className="bg-gradient-to-br from-red-100 to-red-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-          <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-white text-red-600 mb-3 text-xl border-2 border-red-200">❌</div>
-          <div className="text-2xl font-bold text-red-700">{stats.outOfStockItems}</div>
+        <div className="bg-white border border-gray-200 p-5 rounded-xl flex flex-col items-start">
+          <div className="text-gray-400 mb-3"><AppIcon name="❌" className="w-5 h-5 inline-block align-[-4px]" /></div>
+          <div className="text-2xl font-semibold text-gray-900">{stats.outOfStockItems}</div>
           <div className="text-sm text-gray-500">Out of Stock</div>
         </div>
       </div>
@@ -515,7 +516,7 @@ export default function ItemsPage() {
             <div className="flex flex-col space-y-3 sm:flex-row sm:space-y-0 sm:space-x-4">
               {/* Enhanced Search Bar */}
               <div className="relative w-full sm:w-72">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <input
                   type="text"
                   placeholder="Search items..."
@@ -577,13 +578,13 @@ export default function ItemsPage() {
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <div className="flex items-center">
-            <span className="text-red-600 mr-2">⚠️</span>
+            <span className="text-red-600 mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <div className="text-red-800">{error}</div>
             <button 
               onClick={() => setError('')}
               className="ml-auto text-red-600 hover:text-red-800"
             >
-              ✕
+              <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
             </button>
           </div>
         </div>
@@ -598,7 +599,7 @@ export default function ItemsPage() {
         </div>
         {filteredItems.length === 0 ? (
           <div className="text-center py-12">
-            <div className="text-gray-400 text-6xl mb-4">📦</div>
+            <div className="text-gray-400 text-6xl mb-4"><AppIcon name="📦" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <h3 className="text-lg font-medium text-gray-900 mb-2">No items found</h3>
             <p className="text-gray-500 mb-4">
               {activeTab === 'all' 
@@ -793,7 +794,7 @@ export default function ItemsPage() {
           <div className="bg-white/90 rounded-2xl shadow-2xl w-full max-w-md animate-scalein">
             <div className="p-6 border-b border-gray-200 flex justify-between items-center">
               <h2 className="text-xl font-semibold text-gray-900">Export Items</h2>
-              <button onClick={() => setExportModal(false)} className="text-gray-400 hover:text-gray-600 text-2xl">✕</button>
+              <button onClick={() => setExportModal(false)} className="text-gray-400 hover:text-gray-600 text-2xl"><AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" /></button>
             </div>
             <div className="p-6 flex flex-col gap-4">
               <button
@@ -813,7 +814,7 @@ export default function ItemsPage() {
                   { label: 'Status', key: 'status' },
                 ], 'items.csv'); setExportModal(false); } }}
               >
-                <span>📄</span> Export as CSV
+                <span><AppIcon name="📄" className="w-5 h-5 inline-block align-[-4px]" /></span> Export as CSV
               </button>
               <button
                 className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:opacity-50 flex items-center gap-2"
@@ -832,7 +833,7 @@ export default function ItemsPage() {
                   { label: 'Status', key: 'status' },
                 ], 'items.xlsx'); setExportModal(false); } }}
               >
-                <span>📊</span> Export as Excel
+                <span><AppIcon name="📊" className="w-5 h-5 inline-block align-[-4px]" /></span> Export as Excel
               </button>
               {filteredItems.length === 0 && (
                 <div className="text-center text-sm text-gray-500 mt-2">No items to export.</div>

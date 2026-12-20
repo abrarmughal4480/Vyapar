@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, Suspense } from 'react'
+import AppIcon from '../../../components/AppIcon';
 import { useRouter, useSearchParams } from 'next/navigation'
 import Toast from '../../../components/Toast'
 import React, { useRef } from 'react'
@@ -669,7 +670,7 @@ function CreateSalesOrderPageContent() {
             className="text-gray-400 hover:text-gray-600 text-2xl"
             aria-label="Cancel"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
 
@@ -679,13 +680,13 @@ function CreateSalesOrderPageContent() {
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
               <div className="flex items-center">
-                <span className="text-red-600 mr-2">⚠️</span>
+                <span className="text-red-600 mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <div className="text-red-800">{error}</div>
                 <button 
                   onClick={() => setError('')}
                   className="ml-auto text-red-600 hover:text-red-800 transition-colors"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>
@@ -764,7 +765,7 @@ function CreateSalesOrderPageContent() {
           <div className="bg-white px-2 sm:px-4 py-6 w-full rounded-b-2xl">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold text-blue-800 flex items-center gap-2">
-                <span>🛒</span> Items
+                <span><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></span> Items
               </h2>
               <button
                 type="button"
@@ -1370,7 +1371,7 @@ function CreateSalesOrderPageContent() {
                       onClick={removeImage}
                       className="flex items-center gap-2 px-3 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-all duration-200"
                     >
-                      <span>🗑️</span>
+                      <span><AppIcon name="🗑️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       <span className="font-medium">Remove</span>
                     </button>
                   )}
@@ -1410,7 +1411,7 @@ function CreateSalesOrderPageContent() {
                 {/* Discount */}
                 <div className="w-full sm:w-auto sm:min-w-[200px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>💸</span> Discount
+                    <span><AppIcon name="💸" className="w-5 h-5 inline-block align-[-4px]" /></span> Discount
                   </label>
                   <div className="flex flex-row items-center gap-2">
                     <div className="flex flex-col flex-1">
@@ -1454,7 +1455,7 @@ function CreateSalesOrderPageContent() {
               {/* Tax */}
               <div>
                 <label className="block text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                  <span>🧾</span> Tax
+                  <span><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></span> Tax
                 </label>
                 <div className="flex flex-row items-center gap-2">
                   <input

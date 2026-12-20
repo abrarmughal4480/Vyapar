@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from 'react';
+import AppIcon from '../../components/AppIcon';
 import { Plus, Search, Filter, Download, X, ChevronDown, Calendar, Share2, Save, Info, Camera, Image } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { getToken, getUserIdFromToken } from '../../lib/auth';
@@ -734,7 +735,7 @@ export default function PurchaseBillsPage() {
   const handleAddPurchase = () => {
     // Check if user can add data
     if (!canAddData()) {
-      console.log('❌ User cannot add purchase bills');
+      console.log('User cannot add purchase bills');
       return;
     }
     // Navigate to purchase add page with purchase bills context
@@ -861,7 +862,7 @@ export default function PurchaseBillsPage() {
         {/* Stats Grid (like sales) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6">
           <div className="bg-gradient-to-br from-blue-100 to-blue-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl">🛒</div>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-blue-500 text-white mb-3 text-xl"><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-2xl font-bold text-blue-700">PKR {purchases.reduce((sum: number, p: PurchaseData) => sum + (p.grandTotal || 0), 0).toLocaleString()}</div>
             <div className="text-sm text-gray-500">Total Purchases</div>
           </div>
@@ -871,7 +872,7 @@ export default function PurchaseBillsPage() {
             <div className="text-sm text-gray-500">Total Paid</div>
           </div>
           <div className="bg-gradient-to-br from-orange-100 to-orange-50 p-6 rounded-2xl shadow group hover:shadow-lg transition-all flex flex-col items-start">
-            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl">🧾</div>
+            <div className="w-10 h-10 flex items-center justify-center rounded-xl bg-orange-500 text-white mb-3 text-xl"><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></div>
             <div className="text-2xl font-bold text-orange-700">PKR {purchases.reduce((sum: number, p: PurchaseData) => sum + (p.balance || 0), 0).toLocaleString()}</div>
             <div className="text-sm text-gray-500">Balance Due</div>
           </div>
@@ -882,7 +883,7 @@ export default function PurchaseBillsPage() {
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
             {/* Modern Search Bar */}
             <div className="relative w-full md:w-80">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg">🔍</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-lg"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
               <input
                 type="text"
                 placeholder="Search bills..."
@@ -978,7 +979,7 @@ export default function PurchaseBillsPage() {
                 className="p-2 border border-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
                 title="Print"
               >
-                🖨️
+                <AppIcon name="🖨️" className="w-5 h-5 inline-block align-[-4px]" />
               </button>
             </div>
           </div>

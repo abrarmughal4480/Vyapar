@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, useLayoutEffect, useRef } from 'react'
+import AppIcon from '../../../components/AppIcon';
 import { useRouter } from 'next/navigation'
 import { getToken } from '../../../lib/auth'
 import { createSaleOrder } from '../../../../http/saleOrders'
@@ -782,20 +783,20 @@ export default function CreateSalesOrderPage() {
             className="text-gray-400 hover:text-gray-600 text-xl sm:text-2xl p-1"
             aria-label="Cancel"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
         <form className="divide-y divide-gray-200 w-full px-2 sm:px-4 py-6">
           {error && (
             <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
               <div className="flex items-center">
-                <span className="text-red-600 mr-2">⚠️</span>
+                <span className="text-red-600 mr-2"><AppIcon name="⚠️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                 <div className="text-red-800">{error}</div>
                 <button
                   onClick={() => setError('')}
                   className="ml-auto text-red-600 hover:text-red-800"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
             </div>
@@ -978,7 +979,7 @@ export default function CreateSalesOrderPage() {
           <div className={`bg-white px-6 py-6 w-full rounded-b-2xl`}>
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold text-blue-800 flex items-center gap-2">
-                <span>🛒</span> Items
+                <span><AppIcon name="🛒" className="w-5 h-5 inline-block align-[-4px]" /></span> Items
               </h2>
               <button
                 type="button"
@@ -1292,7 +1293,7 @@ export default function CreateSalesOrderPage() {
                       onClick={removeImage}
                       className="flex items-center gap-2 px-3 py-2 border border-red-300 text-red-600 rounded-lg hover:bg-red-50 transition-all duration-200"
                     >
-                      <span>🗑️</span>
+                      <span><AppIcon name="🗑️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                       <span className="font-medium">Remove</span>
                     </button>
                   )}
@@ -1326,7 +1327,7 @@ export default function CreateSalesOrderPage() {
               <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full">
                 <div className="w-full sm:w-auto sm:min-w-[200px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>💸</span> Discount
+                    <span><AppIcon name="💸" className="w-5 h-5 inline-block align-[-4px]" /></span> Discount
                   </label>
                   <div className="flex flex-row items-center gap-2">
                     <div className="flex flex-col flex-1">
@@ -1366,7 +1367,7 @@ export default function CreateSalesOrderPage() {
                 </div>
                 <div className="w-full sm:w-auto sm:min-w-[200px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>🧾</span> Tax
+                    <span><AppIcon name="🧾" className="w-5 h-5 inline-block align-[-4px]" /></span> Tax
                   </label>
                   <div className="flex flex-row items-center gap-2">
                     <input
@@ -1405,7 +1406,7 @@ export default function CreateSalesOrderPage() {
                 {/* Payment Method */}
                 <div className="w-full lg:min-w-[280px] lg:max-w-[320px]">
                   <label className="block text-xs sm:text-sm font-semibold text-blue-700 mb-2 flex items-center gap-1">
-                    <span>💳</span> Payment Method
+                    <span><AppIcon name="💳" className="w-5 h-5 inline-block align-[-4px]" /></span> Payment Method
                   </label>
                   <div className="flex flex-col">
                     <PaymentMethodDropdown

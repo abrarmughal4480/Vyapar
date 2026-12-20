@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import AppIcon from '../../components/AppIcon';
 import { useRouter } from 'next/navigation';
 import { Copy, CheckCircle, ChevronDown, Key, Users, Calendar, Trash2, Edit } from 'lucide-react';
 import { generateLicenseKey, getAllLicenseKeys, deleteLicenseKey, updateLicenseKey, LicenseKey } from '@/http/license-keys';
@@ -191,7 +192,7 @@ export default function LicenseGenerator() {
             className="text-gray-400 hover:text-gray-600 text-2xl"
             aria-label="Cancel"
           >
-            ✕
+            <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
           </button>
         </div>
 
@@ -298,7 +299,7 @@ export default function LicenseGenerator() {
                   {isGenerating ? (
                     <span className="text-xl">⏳</span>
                   ) : (
-                    <span className="text-xl">🔑</span>
+                    <span className="text-xl"><AppIcon name="🔑" className="w-5 h-5 inline-block align-[-4px]" /></span>
                   )}
                   <span>{isGenerating ? 'Generating...' : 'Generate License Key'}</span>
                 </button>
@@ -362,12 +363,12 @@ export default function LicenseGenerator() {
                                 <span>{licenseKey.currentUsage}/{licenseKey.maxDevices} devices</span>
                               </span>
                               <span className="flex items-center space-x-1">
-                                <span>🕒</span>
+                                <span><AppIcon name="🕒" className="w-5 h-5 inline-block align-[-4px]" /></span>
                                 <span>Expires: {formatDate(licenseKey.expiresAt)}</span>
                               </span>
                               {licenseKey.usedDevices.length > 0 && (
                                 <span className="flex items-center space-x-1">
-                                  <span>👥</span>
+                                  <span><AppIcon name="👥" className="w-5 h-5 inline-block align-[-4px]" /></span>
                                   <span>{licenseKey.usedDevices.length} user(s)</span>
                                 </span>
                               )}
@@ -423,7 +424,7 @@ export default function LicenseGenerator() {
                     Configure your license settings and generate your first license key
                   </p>
                   <div className="flex items-center justify-center space-x-2 text-sm text-gray-400">
-                    <span>⚙️</span>
+                    <span><AppIcon name="⚙️" className="w-5 h-5 inline-block align-[-4px]" /></span>
                     <span>Select duration and devices to get started</span>
                   </div>
                 </div>
@@ -484,7 +485,7 @@ export default function LicenseGenerator() {
                 onClick={handleCloseEdit}
                 className="text-gray-400 hover:text-gray-600 text-2xl"
               >
-                ✕
+                <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
               </button>
             </div>
             

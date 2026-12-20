@@ -1,5 +1,6 @@
 'use client'
 import React, { useEffect, useState, useMemo, useRef } from 'react';
+import AppIcon from '../../../components/AppIcon';
 import { getBillWiseProfit } from '@/http/sales';
 import { fetchPartiesByUserId } from '@/http/parties';
 import { getExpenses } from '@/http/expenses';
@@ -196,7 +197,7 @@ const PartyWiseProfitAndLossPage = () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
           {/* Search Bar */}
           <div className="relative w-full md:w-72">
-            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm">🔍</span>
+            <span className="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none text-sm"><AppIcon name="🔍" className="w-5 h-5 inline-block align-[-4px]" /></span>
             <input
               type="text"
               placeholder="Search party or phone..."

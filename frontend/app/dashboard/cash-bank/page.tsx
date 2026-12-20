@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import AppIcon from '../../components/AppIcon';
 import { bankAccountAPI, bankTransactionAPI } from '@/http/cash-bank'
 import { getToken } from '../../lib/auth'
 import BankAccountModal from '../../components/BankAccountModal'
@@ -1148,7 +1149,7 @@ function CashBankPage() {
                   onClick={() => setShowBankToCashModal(false)}
                   className="text-gray-400 hover:text-gray-600 text-xl"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
 
@@ -1305,7 +1306,7 @@ function CashBankPage() {
                   onClick={() => setShowCashToBankModal(false)}
                   className="text-gray-400 hover:text-gray-600 text-xl"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
 
@@ -1462,7 +1463,7 @@ function CashBankPage() {
                   onClick={() => setShowAdjustBalanceModal(false)}
                   className="text-gray-400 hover:text-gray-600 text-xl"
                 >
-                  ✕
+                  <AppIcon name="✕" className="w-5 h-5 inline-block align-[-4px]" />
                 </button>
               </div>
 

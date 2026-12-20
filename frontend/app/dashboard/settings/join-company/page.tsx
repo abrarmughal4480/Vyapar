@@ -7,8 +7,8 @@ import Toast from '../../../components/Toast';
 
 // Dummy companies data
 const dummyCompanies = [
-  { id: 1, name: 'Devease Pvt Ltd', status: 'Pending' },
-  { id: 2, name: 'Vyapar Solutions', status: 'Accepted' },
+  { id: 1, name: 'TradeDesk Pvt Ltd', status: 'Pending' },
+  { id: 2, name: 'TradeDesk Solutions', status: 'Accepted' },
   { id: 3, name: 'ABC Enterprises', status: 'Rejected' },
   { id: 4, name: 'NewCo', status: '' }, // Not requested yet
 ];

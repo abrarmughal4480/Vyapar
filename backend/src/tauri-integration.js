@@ -19,13 +19,13 @@ export class TauriIntegration {
       
       switch (platform) {
         case 'win32':
-          return path.join(process.env.APPDATA || '', 'Devease Digital Business Manager');
+          return path.join(process.env.APPDATA || '', 'TradeDesk Business Manager');
         case 'darwin':
-          return path.join(homeDir, 'Library', 'Application Support', 'Devease Digital Business Manager');
+          return path.join(homeDir, 'Library', 'Application Support', 'TradeDesk Business Manager');
         case 'linux':
-          return path.join(homeDir, '.config', 'devease-digital-business-manager');
+          return path.join(homeDir, '.config', 'tradedesk-business-manager');
         default:
-          return path.join(homeDir, '.devease');
+          return path.join(homeDir, '.tradedesk');
       }
     }
     return null;

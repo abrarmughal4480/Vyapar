@@ -1,10 +1,12 @@
-# Tijarat — Business Management and POS
+# TradeDesk — Business Management and POS
 
-> Note on the name: this project was built under the working name "Vyapar". That name belongs to another app, so the product is being renamed to **Tijarat**. The repository address stays the same for now.
+![TradeDesk logo](docs/tradedesk-logo.png)
+
+> Note on the name: this project was built under the working name "Vyapar". That name belongs to another app, so the product is being renamed to **TradeDesk**. The repository address stays the same for now.
 
 ## Overview
 
-Tijarat is a full-stack business management system for small shops and traders. It covers the daily work of a business in one place. Sales, purchases, stock, parties, cash and bank, expenses and reports. I built it as a Vyapar-class POS, meaning the same kind of billing and khata work those apps do, but as my own web application with a separate backend.
+TradeDesk is a full-stack business management system for small shops and traders. It covers the daily work of a business in one place. Sales, purchases, stock, parties, cash and bank, expenses and reports. I built it as a Vyapar-class POS, meaning the same kind of billing and khata work those apps do, but as my own web application with a separate backend.
 
 A shopkeeper can add items, create a sale bill, take payment in or out, and see at the end of the day what is receivable, what is payable, and what stock is left. That is the whole point of it.
 
@@ -45,7 +47,7 @@ Backend, in `backend/.env`:
 
 ```
 PORT=5000
-MONGODB_URI=mongodb://127.0.0.1:27017/tijarat
+MONGODB_URI=mongodb://127.0.0.1:27017/tradedesk
 JWT_SECRET=change-this-to-a-long-random-string
 FRONTEND_URL=http://localhost:3001
 CLOUDINARY_CLOUD_NAME=
@@ -163,7 +165,41 @@ Route prefixes follow the files in `backend/src/routes`. Check that folder for t
 
 ## Screenshots
 
-Screenshots of the running app will be added here.
+Taken from the app running locally with demo data.
+
+### Landing and sign in
+![TradeDesk landing and sign in](docs/screenshots/01-login.png)
+
+### Dashboard
+![TradeDesk dashboard](docs/screenshots/02-dashboard.png)
+
+### Items and inventory
+![TradeDesk items](docs/screenshots/03-items.png)
+
+### Parties
+![TradeDesk parties](docs/screenshots/04-parties.png)
+
+### Sales
+![TradeDesk sales](docs/screenshots/05-sales.png)
+
+### Invoices
+![TradeDesk invoices](docs/screenshots/06-invoices.png)
+
+### Expenses
+![TradeDesk expenses](docs/screenshots/07-expenses.png)
+
+### Cash and bank
+![TradeDesk cash and bank](docs/screenshots/08-cash-bank.png)
+
+### Reports
+![TradeDesk reports](docs/screenshots/09-reports.png)
+
+### Inventory
+![TradeDesk inventory](docs/screenshots/10-inventory.png)
+
+## Local test run
+
+The full stack was run locally against a throwaway MongoDB with a demo account. Register, login, items, parties, a cash sale, an expense, dashboard stats, receivables, payables, profit and loss, cash and bank summary and the main list endpoints were all tested through the API and returned success. The screenshots above come from that same run.
 
 ---
 

@@ -701,7 +701,7 @@ function CashBankPage() {
             Manage Multiple Bank Accounts
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            With Devease you can manage multiple banks and payment types like UPI, Net Banking and Credit Card
+            With TradeDesk you can manage multiple banks and payment types like UPI, Net Banking and Credit Card
           </p>
         </div>
 

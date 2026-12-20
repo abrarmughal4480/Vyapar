@@ -603,7 +603,7 @@ export default function Sidebar() {
         {!isCollapsed && (
           <div className="flex items-center space-x-4">
             <div className="w-12 h-12 flex items-center justify-center">
-              <img src="/devease_logo.svg" alt="Logo" className="w-12 h-12 object-contain rounded-2xl bg-white shadow-lg" />
+              <img src="/tradedesk-icon.png" alt="Logo" className="w-12 h-12 object-contain rounded-2xl bg-white shadow-lg" />
             </div>
             <div>
               <h1 className="font-semibold text-gray-900 text-lg">{businessName}</h1>

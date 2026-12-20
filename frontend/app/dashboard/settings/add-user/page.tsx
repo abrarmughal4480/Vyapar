@@ -185,7 +185,7 @@ export default function AddUserPage() {
         // Get companyName from localStorage or fallback
         let companyName = '';
         if (typeof window !== 'undefined') {
-          companyName = localStorage.getItem('businessName') || localStorage.getItem('companyName') || 'Devease Digital';
+          companyName = localStorage.getItem('businessName') || localStorage.getItem('companyName') || 'TradeDesk';
         }
         const apiRes = await sendUserInvite({ email, role, companyName: companyName || 'Your Company' }, token);
         if (apiRes.success) {

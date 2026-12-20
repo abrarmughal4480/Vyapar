@@ -33,7 +33,7 @@ export default function Header() {
             <Menu className="w-6 h-6 text-gray-600" />
           </button>
           
-          <img src="/devease_logo.svg" alt="Logo" className="w-8 h-8 object-contain rounded-lg bg-white" />
+          <img src="/tradedesk-icon.png" alt="Logo" className="w-8 h-8 object-contain rounded-lg bg-white" />
           <div>
             <h1 className="font-semibold text-gray-900">{businessName}</h1>
             <p className="text-xs text-gray-500">Business Dashboard</p>

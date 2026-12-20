@@ -22,7 +22,7 @@ const transporter = nodemailer.createTransport({
  */
 export const sendEmail = async (options) => {
   try {
-    const fromName = options.fromName || 'Devease Digital';
+    const fromName = options.fromName || 'TradeDesk';
     const mailOptions = {
       from: `"${fromName}" <abrarmughal4481@gmail.com>`,
       to: options.to,

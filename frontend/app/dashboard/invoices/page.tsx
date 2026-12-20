@@ -139,10 +139,10 @@ const defaultInvoiceData = {
     address: "123 Main Street, Lahore, Pakistan",
   },
   business: {
-    name: "Devease Digital Pvt Ltd.",
+    name: "TradeDesk Pvt Ltd.",
     address: "456 Business Ave, Karachi, Pakistan",
     phone: "+92 21 9876543",
-    email: "info@deveasedigital.com",
+    email: "info@tradedesk.app",
   },
   items: [
     { name: "Rice - Basmati 1kg", qty: 5, unit: "kg", rate: 250, amount: 1250, discountPercentage: null, discountAmount: null },
@@ -163,7 +163,7 @@ const defaultInvoiceData = {
   paymentType: "Cash",
   received: "8500.00",
   description: "Thank you for your business! Please pay by the due date.",
-  qrUrl: "https://deveasedigital.com/invoice/INV-0001",
+  qrUrl: "https://tradedesk.app/invoice/INV-0001",
 };
 
 // Utility functions
@@ -1501,7 +1501,7 @@ const InvoicePageContent: React.FC = () => {
             // Get business info from token
             const token = localStorage.getItem('token') || localStorage.getItem('vypar_auth_token') || '';
             let businessInfo = {
-              name: "Devease Digital Pvt Ltd.",
+              name: "TradeDesk Pvt Ltd.",
               address: "",
               phone: "",
               email: "",
@@ -1608,7 +1608,7 @@ const InvoicePageContent: React.FC = () => {
                 return "0";
               })(),
               description: sale.description || "",
-              qrUrl: sale.invoiceNo || sale.invoiceNumber ? `https://deveasedigital.com/invoice/${sale.invoiceNo || sale.invoiceNumber}` : "",
+              qrUrl: sale.invoiceNo || sale.invoiceNumber ? `https://tradedesk.app/invoice/${sale.invoiceNo || sale.invoiceNumber}` : "",
             };
             
             console.log('Transformed data:', transformedData);

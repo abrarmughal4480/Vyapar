@@ -34,9 +34,9 @@ export const sendUserInvite = async (req, res) => {
     await sendEmail({
       to: email,
       subject: `Invitation to join ${requestingUser.businessName} as ${role}`,
-      text: `You have been invited to join ${requestingUser.businessName} as a ${role} on Devease Digital. Please accept the invitation to proceed.`,
-      html: `<p>You have been invited to join <b>${requestingUser.businessName}</b> as a <b>${role}</b> on <b>Devease Digital</b>.<br/>Please accept the invitation to proceed.</p>`,
-      fromName: 'Devease Digital',
+      text: `You have been invited to join ${requestingUser.businessName} as a ${role} on TradeDesk. Please accept the invitation to proceed.`,
+      html: `<p>You have been invited to join <b>${requestingUser.businessName}</b> as a <b>${role}</b> on <b>TradeDesk</b>.<br/>Please accept the invitation to proceed.</p>`,
+      fromName: 'TradeDesk',
     });
 
     res.json({ success: true, message: 'Invite sent and saved.' });

@@ -55,7 +55,7 @@ body {
   @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
 }
 
-/* Professional card shadows like Devease Digital */
+/* Professional card shadows like TradeDesk */
 .card-shadow {
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
 }
@@ -68,7 +68,7 @@ body {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
-/* Devease Digital-like gradient backgrounds */
+/* TradeDesk-like gradient backgrounds */
 .gradient-bg-primary {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }

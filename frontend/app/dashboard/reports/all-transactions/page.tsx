@@ -66,7 +66,7 @@ export default function AllTransactionsPage() {
             paid: s.received,
             balance: s.balance,
             status: s.balance === 0 ? 'Paid' : (s.received > 0 ? 'Partial' : 'Unpaid'),
-            firm: s.firmName || 'Vyapar Pvt Ltd',
+            firm: s.firmName || 'TradeDesk Pvt Ltd',
           };
         });
         // Add Payment In for each sale with received > 0, but only if payment type is NOT cash
@@ -89,7 +89,7 @@ export default function AllTransactionsPage() {
               paid: s.received,
               balance: s.balance,
               status: s.balance === 0 ? 'Paid' : (s.received > 0 ? 'Partial' : 'Unpaid'),
-              firm: s.firmName || 'Vyapar Pvt Ltd',
+              firm: s.firmName || 'TradeDesk Pvt Ltd',
             };
           });
         const purchases = (purchasesRes.status === 'fulfilled' ? (purchasesRes.value.purchases || []) : []).map((p: any) => {
@@ -105,7 +105,7 @@ export default function AllTransactionsPage() {
             paid: p.paid,
             balance: p.balance,
             status: p.balance === 0 ? 'Paid' : (p.paid > 0 ? 'Partial' : 'Unpaid'),
-            firm: p.firmName || 'Vyapar Pvt Ltd',
+            firm: p.firmName || 'TradeDesk Pvt Ltd',
           };
         });
         
@@ -129,7 +129,7 @@ export default function AllTransactionsPage() {
               paid: p.paid,
               balance: p.balance,
               status: p.balance === 0 ? 'Paid' : (p.paid > 0 ? 'Partial' : 'Unpaid'),
-              firm: p.firmName || 'Vyapar Pvt Ltd',
+              firm: p.firmName || 'TradeDesk Pvt Ltd',
             };
           });
         const creditNotes = (creditNotesRes.status === 'fulfilled' ? (creditNotesRes.value.data || []) : []).map((c: any) => ({
@@ -143,7 +143,7 @@ export default function AllTransactionsPage() {
           paid: '-',
           balance: '-',
           status: '-',
-          firm: c.firmName || 'Vyapar Pvt Ltd',
+          firm: c.firmName || 'TradeDesk Pvt Ltd',
         }));
         const deliveryChallans = (deliveryChallansRes.status === 'fulfilled' ? (deliveryChallansRes.value.data || []) : []).map((d: any) => ({
           id: d._id,
@@ -156,7 +156,7 @@ export default function AllTransactionsPage() {
           paid: '-',
           balance: '-',
           status: '-',
-          firm: d.firmName || 'Vyapar Pvt Ltd',
+          firm: d.firmName || 'TradeDesk Pvt Ltd',
         }));
 
         // Map expenses
@@ -176,7 +176,7 @@ export default function AllTransactionsPage() {
             paid: e.receivedAmount || e.totalAmount,
             balance: e.creditAmount || 0,
             status: e.creditAmount > 0 ? 'Credit' : 'Paid',
-            firm: 'Vyapar Pvt Ltd',
+            firm: 'TradeDesk Pvt Ltd',
           };
         });
         // Filter out Payment Out entries when payment type is cash to avoid duplicates
@@ -193,7 +193,7 @@ export default function AllTransactionsPage() {
             paid: p.amount,
             balance: p.remainingBalance,
             status: p.status || '-',
-            firm: p.firmName || 'Vyapar Pvt Ltd',
+            firm: p.firmName || 'TradeDesk Pvt Ltd',
           }));
           
         // Get standalone payment outs (not linked to purchases)
@@ -211,7 +211,7 @@ export default function AllTransactionsPage() {
             paid: p.amount,
             balance: p.remainingBalance,
             status: p.status || '-',
-            firm: p.firmName || 'Vyapar Pvt Ltd',
+            firm: p.firmName || 'TradeDesk Pvt Ltd',
           }));
           
         // Combine all
@@ -301,8 +301,8 @@ export default function AllTransactionsPage() {
               className="px-2 py-1.5 pr-6 border border-gray-300 text-xs focus:outline-none focus:ring-2 focus:ring-blue-200 bg-white rounded-lg appearance-none w-full"
             >
               <option value="All Firms">All Firms</option>
-              <option value="Devease Digital Pvt Ltd">Devease Digital Pvt Ltd</option>
-              <option value="Devease Digital Associates">Devease Digital Associates</option>
+              <option value="TradeDesk Pvt Ltd">TradeDesk Pvt Ltd</option>
+              <option value="TradeDesk Associates">TradeDesk Associates</option>
             </select>
             <ChevronDown className="w-3 h-3 text-gray-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>

@@ -681,9 +681,9 @@ Your Business Name`;
       <div style="font-family: Arial, sans-serif; max-width: 700px; margin: 0 auto; padding: 15px;">
         <!-- Company Header -->
         <div style="text-align: center; border-bottom: 1px solid #333; padding-bottom: 15px; margin-bottom: 15px;">
-          <h1 style="margin: 0; color: #1f2937; font-size: 20px;">Devease Digital Pvt Ltd.</h1>
+          <h1 style="margin: 0; color: #1f2937; font-size: 20px;">TradeDesk Pvt Ltd.</h1>
           <p style="margin: 3px 0; color: #6b7280; font-size: 11px;">456 Business Ave, Karachi, Pakistan</p>
-          <p style="margin: 3px 0; color: #6b7280; font-size: 11px;">Phone: +92 21 9876543 | Email: info@deveasedigital.com</p>
+          <p style="margin: 3px 0; color: #6b7280; font-size: 11px;">Phone: +92 21 9876543 | Email: info@tradedesk.app</p>
           <h2 style="margin: 15px 0 8px 0; color: #dc2626; font-size: 18px;">DELIVERY CHALLAN</h2>
           <p style="margin: 3px 0; color: #374151; font-size: 12px;">Challan #${transaction.invoiceNo || transaction._id || transaction.id}</p>
           <p style="margin: 3px 0; color: #374151; font-size: 12px;">Date: ${transaction.date ? new Date(transaction.date).toLocaleDateString('en-GB') : new Date().toLocaleDateString('en-GB')}</p>

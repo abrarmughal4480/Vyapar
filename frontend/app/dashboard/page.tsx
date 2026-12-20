@@ -382,9 +382,9 @@ export default function Dashboard() {
   };
 
   const handleEmailSupport = () => {
-    const subject = encodeURIComponent('Devease Digital Dashboard Support Request');
-    const body = encodeURIComponent(`Hello Devease Support Team,\n\nI need assistance with the Devease Digital Dashboard.\n\nBusiness Name: ${user?.businessName || 'N/A'}\nUser Email: ${user?.email || 'N/A'}\n\nIssue Description:\n\nBest regards,\n${user?.name || 'User'}`);
-    window.open(`mailto:deveasedigital@gmail.com?subject=${subject}&body=${body}`, '_blank');
+    const subject = encodeURIComponent('TradeDesk Dashboard Support Request');
+    const body = encodeURIComponent(`Hello TradeDesk Support Team,\n\nI need assistance with the TradeDesk Dashboard.\n\nBusiness Name: ${user?.businessName || 'N/A'}\nUser Email: ${user?.email || 'N/A'}\n\nIssue Description:\n\nBest regards,\n${user?.name || 'User'}`);
+    window.open(`mailto:support@tradedesk.app?subject=${subject}&body=${body}`, '_blank');
   };
 
   const handleCallSupport = () => {
@@ -727,13 +727,13 @@ export default function Dashboard() {
           <div className="flex items-center space-x-3 sm:space-x-4 w-full sm:w-auto">
             <div className="relative flex-shrink-0">
               <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform duration-200">
-                <span className="text-lg sm:text-xl font-bold text-white">DD</span>
+                <span className="text-lg sm:text-xl font-bold text-white">TD</span>
               </div>
               <div className="absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-emerald-500 rounded-full animate-pulse"></div>
             </div>
             <div className="flex-1 min-w-0">
               <h1 className="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent leading-tight">
-                Devease Digital Dashboard
+                TradeDesk Dashboard
               </h1>
               <p className="text-xs sm:text-sm text-gray-500 hidden sm:block">Business Management System</p>
             </div>
@@ -991,7 +991,7 @@ export default function Dashboard() {
                 <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center">
                   <Sparkles className="w-8 h-8 text-yellow-300 animate-pulse" />
                 </div>
-                <h3 className="text-3xl font-bold">Welcome to Devease Digital Dashboard!</h3>
+                <h3 className="text-3xl font-bold">Welcome to TradeDesk Dashboard!</h3>
               </div>
 
               <p className="text-lg text-indigo-100 mb-8 max-w-3xl">
@@ -1374,7 +1374,7 @@ export default function Dashboard() {
             <Mail className="w-5 h-5 text-blue-600" />
             <div className="text-left">
               <div className="font-medium text-gray-900">Email Support</div>
-                              <div className="text-sm text-gray-600">deveasedigital@gmail.com</div>
+                              <div className="text-sm text-gray-600">support@tradedesk.app</div>
             </div>
           </button>
 

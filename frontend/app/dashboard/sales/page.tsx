@@ -42,7 +42,7 @@ function StatusBadge({ status, dueDate }: { status: string, dueDate?: string }) 
 }
 
 // Header component
-function DeveaseDigitalHeader({ onNewOrder, isClient, canAddData }: { onNewOrder: () => void; isClient: boolean; canAddData: () => boolean }) {
+function TradeDeskHeader({ onNewOrder, isClient, canAddData }: { onNewOrder: () => void; isClient: boolean; canAddData: () => boolean }) {
   return (
     <div className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-lg p-4 md:p-6 mb-6 sticky top-0 z-30 border border-gray-100">
       <div className="flex flex-col space-y-4 md:flex-row md:items-center md:justify-between md:space-y-0">
@@ -433,7 +433,7 @@ export default function SalesOrderPage() {
         </div>
       )}
 
-      <DeveaseDigitalHeader 
+      <TradeDeskHeader 
         onNewOrder={handleCreateSalesOrder} 
         isClient={isClient}
         canAddData={canAddData}

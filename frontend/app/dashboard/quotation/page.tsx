@@ -9,7 +9,7 @@ import TableActionMenu from '@/components/TableActionMenu'
 import ConfirmDialog from '@/components/ConfirmDialog'
 import { getCurrentUserInfo, canAddData, canEditData, canDeleteData, canEditSalesData, canDeleteSalesData } from '../../../lib/roleAccessControl'
 
-// Devease Digital-style status badge component
+// TradeDesk-style status badge component
 function StatusBadge({ status }: { status: string }) {
   const color = {
     Sent: 'bg-blue-100 text-blue-800',

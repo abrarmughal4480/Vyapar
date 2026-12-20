@@ -10,7 +10,7 @@ const roboto = Roboto({
 })
 
 export const metadata: Metadata = {
-  title: 'Devease Digital - Business Management App',
+  title: 'TradeDesk - Business Management App',
   description: 'Complete business management solution for inventory, sales, and customers',
 }
 

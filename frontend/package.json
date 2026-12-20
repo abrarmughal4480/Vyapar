@@ -1,8 +1,8 @@
 {
-  "name": "devease-digital",
+  "name": "tradedesk",
   "version": "1.0.0",
-  "description": "Devease Digital Business Management Software",
-  "author": "Devease Digital",
+  "description": "TradeDesk Business Management Software",
+  "author": "TradeDesk",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3001",

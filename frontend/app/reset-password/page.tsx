@@ -306,12 +306,12 @@ function ResetPasswordContent() {
             <div className="w-24 h-24 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto shadow-2xl"></div>
             <div className="absolute inset-0 w-24 h-24 border-4 border-transparent border-b-purple-400 rounded-full animate-spin mx-auto" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
             <div className="absolute inset-0 flex items-center justify-center">
-              <img src="/devease_logo.svg" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
+              <img src="/tradedesk-icon.png" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
             </div>
           </div>
           <div className="text-center space-y-2">
             <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent animate-slideInDown drop-shadow-lg">
-              Devease Digital
+              TradeDesk
             </h1>
             <h2 className="text-xl md:text-2xl font-bold text-gray-700 animate-slideInUp mt-2 drop-shadow-md">
               Loading...
@@ -343,9 +343,9 @@ function ResetPasswordContent() {
               Back to Sign In
             </button>
             <div className="flex items-center">
-              <img src="/devease_logo.svg" alt="Logo" className="w-8 h-8 rounded-lg object-contain bg-white shadow-lg" />
+              <img src="/tradedesk-icon.png" alt="Logo" className="w-8 h-8 rounded-lg object-contain bg-white shadow-lg" />
               <span className="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent ml-2">
-                Devease Digital
+                TradeDesk
               </span>
             </div>
           </div>
@@ -359,7 +359,7 @@ function ResetPasswordContent() {
           <div className="bg-white/90 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8 relative before:content-[''] before:absolute before:inset-0 before:bg-gradient-to-br before:from-indigo-100/60 before:to-purple-100/40 before:rounded-3xl before:blur-xl before:-z-10">
             <div className="text-center mb-8">
               <div className="w-16 h-16 bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <img src="/devease_logo.svg" alt="Logo" className="w-10 h-10 object-contain" />
+                <img src="/tradedesk-icon.png" alt="Logo" className="w-10 h-10 object-contain" />
               </div>
               <h1 className="text-2xl font-bold text-gray-900 mb-2">Reset Your Password</h1>
               <p className="text-gray-600">Enter your new password below</p>
@@ -542,12 +542,12 @@ function ResetPasswordLoading() {
           <div className="w-24 h-24 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto shadow-2xl"></div>
           <div className="absolute inset-0 w-24 h-24 border-4 border-transparent border-b-purple-400 rounded-full animate-spin mx-auto" style={{ animationDirection: 'reverse', animationDuration: '1.5s' }}></div>
           <div className="absolute inset-0 flex items-center justify-center">
-            <img src="/devease_logo.svg" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
+            <img src="/tradedesk-icon.png" alt="Logo" className="w-16 h-16 object-contain drop-shadow-lg animate-logoPop" />
           </div>
         </div>
         <div className="text-center space-y-2">
           <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent animate-slideInDown drop-shadow-lg">
-            Devease Digital
+            TradeDesk
           </h1>
           <h2 className="text-xl md:text-2xl font-bold text-gray-700 animate-slideInUp mt-2 drop-shadow-md">
             Loading Reset Password...

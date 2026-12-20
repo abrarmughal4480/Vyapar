@@ -76,7 +76,7 @@ const authController = {
         console.log('Sending OTP email to:', email);
         await sendEmail({
           to: email,
-          subject: 'Email Verification - Devease Digital',
+          subject: 'Email Verification - TradeDesk',
           html: emailContent
         });
         console.log('OTP email sent successfully to:', email);
@@ -389,7 +389,7 @@ const authController = {
       const emailContent = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8fafc;">
           <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; text-align: center; margin-bottom: 30px;">
-            <h1 style="color: white; margin: 0; font-size: 28px;">Devease Digital</h1>
+            <h1 style="color: white; margin: 0; font-size: 28px;">TradeDesk</h1>
             <p style="color: rgba(255,255,255,0.9); margin: 10px 0 0 0;">Password Reset Request</p>
           </div>
           
@@ -397,7 +397,7 @@ const authController = {
             <h2 style="color: #374151; margin-bottom: 20px;">Hello ${user.name || user.businessName},</h2>
             
             <p style="color: #6b7280; line-height: 1.6; margin-bottom: 25px;">
-              We received a request to reset your password for your Devease Digital account. 
+              We received a request to reset your password for your TradeDesk account. 
               If you didn't make this request, you can safely ignore this email.
             </p>
             
@@ -438,9 +438,9 @@ const authController = {
 
       await sendEmail({
         to: email,
-        subject: 'Reset Your Password - Devease Digital',
+        subject: 'Reset Your Password - TradeDesk',
         html: emailContent,
-        fromName: 'Devease Digital Support'
+        fromName: 'TradeDesk Support'
       });
 
       return res.json({ success: true, message: 'If an account with that email exists, a password reset link has been sent.' });
